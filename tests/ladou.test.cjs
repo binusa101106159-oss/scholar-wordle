@@ -33,7 +33,7 @@ test('the collapsible outline preserves source order and attaches each section t
  const epi=tree.find(h=>h.title==='II. EPIDEMIOLOGY');assert.ok(epi.children.some(h=>h.title==='SOURCES OF BIAS'));
 });
 test('the first five chapters retain their source pages, complete figures, tables and references',()=>{
- assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','appendix-a']);
+ assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','appendix-a']);
  const pages=[6,8,10,6,11],objects=[0,2,2,0,1];
  for(let i=0;i<5;i++){
   const data=JSON.parse(fs.readFileSync(path.join(root,index.chapters[i].file),'utf8'));
@@ -264,4 +264,54 @@ test('Table 33–4 explicitly discloses five reconstructed cells, corrected LC50
  assert.match(t,/Inhalation LC<sub>50<\/sub>/);assert.match(t,/&gt;20 mg\/L/);
  assert.match(t,/CFR-2020-title40-vol26-sec156-62\.pdf/);assert.match(t,/chap-07-jul-2014\.pdf/);
  assert.match(t,/原表混用/);assert.match(t,/21 days/);assert.match(t,/2000–20,000 mg\/kg/);
+});
+
+
+test('chapters 36–40 retain every source page, original image, table and final reference',()=>{
+ const sizes=[15,8,8,12,17],tables=[0,1,1,4,1],figures=[0,0,0,1,10];
+ for(let i=0;i<5;i++){
+  const entry=index.chapters.find(c=>c.id===`c${i+36}`),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+  assert.equal(entry.pages,sizes[i]);assert.deepEqual(data.pages.map(p=>p.number),Array.from({length:sizes[i]},(_,j)=>j+1));
+  assert.equal(data.objects.filter(o=>o.kind==='table').length,tables[i]);assert.equal(data.objects.filter(o=>o.kind==='figure').length,figures[i]);assert.equal(data.repairs.count,0);
+  const html=data.pages.map(p=>p.html).join('');assert.match(html,/REFERENCES/);assert.doesNotMatch(html,/Downloaded|140\.112\.|Access Provided|待查事項/);
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+  for(const image of html.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,image[1])));
+  for(const object of data.objects){assert.ok(object.title);assert.ok(html.includes(`id="${object.id}"`));assert.ok(object.sourcePages.every(p=>p>=1&&p<=sizes[i]));}
+  assert.match(data.pages.at(-1).html,[/National Survey on Drug Use/,/28012806/,/27429201/,/osha\.gov/,/personalprotectiveequipment/][i]);
+ }
+});
+
+test('safety table retains the original a note and unresolved b marker without adding an explanation',()=>{
+ const entry=index.chapters.find(c=>c.id==='c39'),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+ const table=data.objects.find(o=>o.label==='Table 39–1');
+ assert.match(table.html,/Ergonomic Hazard Control Programb/);assert.match(table.html,/<sup>a<\/sup>OSHA required program, procedure, or activity/);
+ assert.equal((table.html.match(/<tr>/g)||[]).length,17);
+ const rows=[...table.html.matchAll(/<tr>(.*?)<\/tr>/gs)].map(m=>m[1]);
+ assert.match(rows.at(-1),/^<td><\/td><td>Accident\/Incident Investigation Procedurea<\/td>$/);
+ assert.match(rows.at(-2),/^<td><\/td><td>Housekeeping Standards<\/td>$/);
+ assert.doesNotMatch(table.html,/5110|Cal\/OSHA|原 PDF|未提供|缺失|推測/);
+ const matrix=data.objects.find(o=>o.label==='Table 39–4');assert.match(matrix.html,/S1N_June15_ChangeTrafficSafety_3\.html/);
+ assert.match(matrix.html,/<li>Crash avoidance maneuvers \(braking, turning, etc\)<\/li>/);
+ assert.match(matrix.html,/<li>Functioning of safety equipment \(seat belts, air bags, child restraints\)<\/li>/);
+ assert.equal((matrix.html.match(/<li>/g)||[]).length,33);
+});
+
+test('fatigue and violence tables preserve complete grouped items instead of PDF line fragments',()=>{
+ const read=id=>JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id===id).file),'utf8'));
+ const fatigue=read('c37').objects[0].html;assert.equal((fatigue.match(/<li>/g)||[]).length,20);assert.equal((fatigue.match(/<tr>/g)||[]).length,7);
+ assert.match(fatigue,/<li>Focus on a trivial problem, neglecting more important ones<\/li>/);
+ const violence=read('c38').objects[0].html;assert.equal((violence.match(/<p>/g)||[]).length,5);
+ for(const letter of ['A','B','C','D','E'])assert.match(violence,new RegExp('<p>'+letter+'\\. '));
+ const essentials=read('c36').pages[0].html;assert.match(essentials,/<li>Feelings of worthlessness, hopelessness, and sometimes guilt\.<\/li>/);
+});
+
+test('cross-page hygiene figures retain captions and original artwork in one quick view',()=>{
+ const read=id=>JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id===id).file),'utf8'));
+ const safety=read('c39').objects.find(o=>o.label==='Figure 39–1');assert.deepEqual(safety.sourcePages,[5,6]);
+ const hygiene=read('c40');for(const [num,pages]of [[4,[5,6]],[7,[9,10]],[8,[10,11]],[9,[11,12]],[10,[15,16]]]){
+  const o=hygiene.objects.find(o=>o.label===`Figure 40–${num}`);assert.deepEqual(o.sourcePages,pages);assert.equal((o.html.match(/<img /g)||[]).length,1);
+ }
+ assert.equal(hygiene.objects.filter(o=>o.kind==='figure').length,10);
+ const media=hygiene.objects.find(o=>o.kind==='table');assert.equal((media.html.match(/<tr>/g)||[]).length,5);
+ assert.match(media.html,/gas-phase infrared spectrometry/);assert.match(media.html,/Higher-molecular-weight species such as cyclohexanone, endrin, formic acid, and naphthalene/);
 });

@@ -247,6 +247,41 @@
       "file": "ladou/c35-712f12ba70a5f94e.json"
     },
     {
+      "id": "c36",
+      "label": "Chapter 36",
+      "title": "Occupational Mental Health & Substance Use Disorders",
+      "pages": 15,
+      "file": "ladou/c36-1cfd989322e812ec.json"
+    },
+    {
+      "id": "c37",
+      "label": "Chapter 37",
+      "title": "Fatigue, Shiftwork, & Sleep Disorders",
+      "pages": 8,
+      "file": "ladou/c37-1e5e02de28c7a8b2.json"
+    },
+    {
+      "id": "c38",
+      "label": "Chapter 38",
+      "title": "Workplace Violence Prevention",
+      "pages": 8,
+      "file": "ladou/c38-473c42481cd493bf.json"
+    },
+    {
+      "id": "c39",
+      "label": "Chapter 39",
+      "title": "Occupational Safety",
+      "pages": 12,
+      "file": "ladou/c39-3d79e2a1b80135f9.json"
+    },
+    {
+      "id": "c40",
+      "label": "Chapter 40",
+      "title": "Industrial (Occupational) Hygiene",
+      "pages": 17,
+      "file": "ladou/c40-7630d55c5eed7baa.json"
+    },
+    {
       "id": "appendix-a",
       "label": "Appendix A",
       "title": "Biostatistics & Epidemiology",

@@ -238,3 +238,29 @@ table cell into view, including horizontal mobile overflow and continuation rows
 Also check source image decode, full captions, chapter search and page jump inputs.
 `--url <site>` repeats against the deployment. These public reader tests block
 authentication and do not validate account login or private cloud data.
+
+
+## Chapters 36–40 (batch 08)
+
+`python tools/ladou-build/import_batch08.py <source-folder>` imports the fully
+reviewed 15/8/8/12/17-page source PDFs (60 pages). All 1,902 body lines match;
+no clipped fragments, duplicates, clinical wording or numeric values are removed.
+Original PDFs, source caches, source contact sheets and browser captures stay private.
+
+- Preserve seven native tables, eleven numbered figures and all original image bytes.
+- Join cross-page captions/artwork for Figure 39–1 and Figures 40–4, 40–7,
+  40–8, 40–9 and 40–10. Retain every original page target.
+- Preserve source bullets and their wrapped continuations, including the twenty
+  fatigue symptoms and thirty-three Haddon matrix entries in their original cells.
+- Table 38–1 retains its five complete A–E paragraphs, not individual PDF lines.
+- Table 39–1 retains fourteen administrative entries, sixteen hazard-control entries,
+  the two final blank administrative cells, the original a note, and the unexplained
+  b marker. The user requested verbatim retention; do not invent a b explanation.
+- The unnumbered three-column sampling-media table on Chapter 40 p.7 is available
+  in quick view using its page label; no book table number is fabricated.
+
+`python tools/ladou-build/batch08-browser.py` exercises all sixty page targets and
+all eighteen quick views in Chromium, Firefox and WebKit at 1440/390px. Verify
+image decoding, complete captions, table-cell scrolling, overflow, word search,
+page jumps and typing in the page field. `--url <site>` repeats on deployment.
+These public-reader checks block authentication and do not validate account login.
