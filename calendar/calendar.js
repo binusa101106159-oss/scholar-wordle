@@ -1,7 +1,10 @@
 /* Roster is read-only; personal events and overrides use the existing account store. */
 (() => {
   'use strict';
-  const KEY = 'scholar-calendar-events-v1';
+  const KEY = 'scholar-calendar-events-v1', DAYS = 'scholar-calendar-days-v1';
+  // 顏色: one palette for a day's tile and for an event; stored by id, drawn from here.
+  const COLORS = [['red','紅','#f87171'],['orange','橘','#fb923c'],['yellow','黃','#facc15'],['green','綠','#4ade80'],['teal','青','#2dd4bf'],['blue','藍','#60a5fa'],['purple','紫','#c084fc'],['pink','粉','#f472b6'],['gray','灰','#94a3b8']];
+  const colorOf = id => (COLORS.find(c => c[0] === id) || [])[2] || '';
   const dateOK = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') &&
     !Number.isNaN(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
   function validate(event) {
@@ -10,6 +13,7 @@
     for (const field of ['startTime', 'endTime']) if (event[field] && !/^([01]\d|2[0-3]):[0-5]\d$/.test(event[field])) throw Error('請確認時間。');
     if (event.endTime && !event.startTime) throw Error('請先填寫開始時間。');
     if (event.date === event.endDate && event.endTime && event.endTime <= event.startTime) throw Error('結束時間須晚於開始時間。跨夜事件請調整結束日期。');
+    if (event.color && !colorOf(event.color)) throw Error('顏色不在選項內。');
     return event;
   }
   function combine(imported, saved) {
@@ -77,7 +81,7 @@
     lines.push('END:VCALENDAR');
     return lines.map(fold75).join('\r\n') + '\r\n';
   }
-  if (typeof module === 'object' && module.exports) module.exports = {validate, combine, covers, dayParts, repeatDates, expandRepeat, searchEvents, toICS};
+  if (typeof module === 'object' && module.exports) module.exports = {validate, combine, covers, dayParts, repeatDates, expandRepeat, searchEvents, toICS, COLORS, colorOf};
   if (typeof document === 'undefined') return;
   const by = id => document.getElementById(id);
   const localDate = () => { const now = new Date(); return [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-'); };
@@ -123,6 +127,18 @@
     return data;
   }
   function events() { return combine(feed?.events || [], read()); }
+  function readDays() {
+    try { const data = JSON.parse(window.ScholarStorage.getItem(DAYS) || '{}'); return data && typeof data === 'object' && !Array.isArray(data) ? data : {}; }
+    catch (_) { return {}; }
+  }
+  async function setDayColor(date, color) {
+    if (!window.ScholarSync.status().user) { say('請先登入，才能儲存日期顏色並跨裝置同步。'); return; }
+    const data = readDays();
+    if (color) data[date] = { color }; else delete data[date];
+    try { await window.ScholarStorage.setConfirmed(DAYS, JSON.stringify(data)); say(color ? '已標記 ' + date + ' 的顏色。' : '已清除 ' + date + ' 的顏色。'); }
+    catch (_) { say('無法儲存日期顏色，請稍後再試。'); }
+    render();
+  }
   function say(message) { by('cal-status').textContent = message; }
   function timing(event) {
     return event.startTime ? event.startTime + (event.endTime ? '–' + event.endTime : '') : event.period ? '時間未定' : '全天／時間未指定';
@@ -167,7 +183,7 @@
     catch (error) { readable = false; say(error.message); all = feed?.events || []; }
     refreshMonth();
     by('cal-day-add').disabled=!readable;
-    const appointments = readAppointments();
+    const appointments = readAppointments(), dayColors = readDays();
     const warning = by('cal-cases-warning'); warning.replaceChildren();
     if (appointments.error) warning.textContent = '無法讀取回診資料，原有個案資料仍保留。';
     else if (appointments.missing) {
@@ -192,6 +208,8 @@
       if (date === localDate()) button.classList.add('cal-today');
       if (day === 1) button.classList.add('cal-month-start');
       if (list.some(event => event.title.trim() === '照會')) button.classList.add('cal-consult');
+      const tint = colorOf(dayColors[date]?.color);
+      if (tint) { button.classList.add('cal-tinted'); button.style.setProperty('--cal-tint', tint); }
       const heading = element('span', '', 'cal-day-heading');
       heading.append(element('span', String(day), 'cal-number'));
       if (day === 1) heading.append(element('span', date.slice(0, 7).replace('-', '/'), 'cal-month-marker'));
@@ -203,7 +221,7 @@
         const half = element('span', '', 'cal-half ' + (part === 'AM' ? 'cal-morning' : 'cal-afternoon'));
         half.setAttribute('aria-label', part === 'AM' ? '上午' : '下午');
         const entries = list.filter(event => dayParts(event, date).includes(part));
-        entries.slice(0, 2).forEach(event => half.append(element('span', (event.startTime ? event.startTime + ' ' : '') + event.title, 'cal-preview')));
+        entries.slice(0, 2).forEach(event => { const chip = element('span', (event.startTime ? event.startTime + ' ' : '') + event.title, 'cal-preview'); if (colorOf(event.color)) { chip.classList.add('cal-colored'); chip.style.setProperty('--cal-ev', colorOf(event.color)); } half.append(chip); });
         if (entries.length > 2) half.append(element('span', '+' + (entries.length - 2), 'cal-more'));
         const followups = patients.filter(row => row.followupPeriod === part);
         for (const patient of followups) {
@@ -222,6 +240,8 @@
     viewport.scrollTop = restored ? restored.offsetTop + (pendingWeek !== null ? 0 : anchorOffset) : previousTop;
     pendingWeek = null;
     by('cal-selected').textContent = selected;
+    const current = dayColors[selected]?.color || '';
+    for (const b of by('cal-day-colors').querySelectorAll('button')) b.setAttribute('aria-checked', String(b.dataset.color === current));
     const selectedInfo = window.ScholarCalculator.dayInfo(selected, holidays);
     by('cal-holiday').textContent = !holidays ? holidayError ? '假日資料暫無法載入' : '假日資料載入中…' : selectedInfo.known ? selectedInfo.label || '上班日' : (selectedInfo.label ? selectedInfo.label + ' · ' : '') + '此年份尚無官方假日資料';
     const patientList = by('cal-patients'); patientList.replaceChildren();
@@ -245,6 +265,7 @@
     if (!list.length) agenda.append(element('p', '當日尚無事件。', 'cal-muted'));
     for (const event of list) {
       const card = element('article','', 'cal-event');
+      if (colorOf(event.color)) { card.classList.add('cal-colored'); card.style.setProperty('--cal-ev', colorOf(event.color)); }
       card.append(element('p', timing(event), 'cal-time'), element('h3', event.title));
       if (event.date !== event.endDate) card.append(element('p', `${event.date} 至 ${event.endDate}`, 'cal-muted'));
       if (event.notes) card.append(element('p', event.notes, 'cal-event-notes'));
@@ -316,6 +337,7 @@
     by('cal-editor-title').textContent = event ? '編輯事件' : '新增事件';
     for (const field of ['title','date','endDate','startTime','endTime','period','notes']) by('cal-' + field).value = event?.[field] || (field === 'date' || field === 'endDate' ? selected : '');
     by('cal-delete').hidden = !event;
+    eventColor = event?.color || ''; paintEventColors();
     by('cal-repeat-field').hidden = by('cal-until-field').hidden = Boolean(event);by('cal-repeat').value = '';by('cal-until').value = '';
     by('cal-dialog').showModal(); by('cal-title').focus();
   }
@@ -340,6 +362,7 @@
         }
       } else {
         for (const field of ['title','date','endDate','startTime','endTime','period','notes']) event[field] = by('cal-' + field).value.trim();
+        if (eventColor) event.color = eventColor; else delete event.color;
         validate(event);
         if (!editing && by('cal-repeat').value) {
           if (!by('cal-until').value || by('cal-until').value <= event.date) throw Error('請填寫晚於開始日期的「重複到」日期。');
@@ -352,6 +375,16 @@
     } catch (error) { by('cal-error').textContent = error.message || '無法儲存，填寫內容仍保留。'; }
     finally { saving = false; by('cal-save').disabled = false; by('cal-delete').disabled = false; }
   }
+  let eventColor = '';
+  function swatches(host, current, pick, label) {
+    host.replaceChildren(...[['', '無', '']].concat(COLORS).map(([id, name, hex]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cal-swatch' + (id ? '' : ' cal-swatch-none'); b.dataset.color = id;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(id === current)); b.setAttribute('aria-label', label + '：' + name); b.title = name;
+      if (hex) b.style.setProperty('--cal-sw', hex);
+      b.onclick = () => pick(id); return b;
+    }));
+  }
+  function paintEventColors() { swatches(by('cal-event-colors'), eventColor, id => { eventColor = id; paintEventColors(); }, '事件顏色'); }
   function mount() {
     by('calendar-panel').innerHTML = `
       <section class="cal-shell"><button id="cal-controls-toggle" class="sg-btn cal-sidebar-toggle" type="button" aria-expanded="false" aria-controls="cal-controls">月份</button><button id="cal-detail-toggle" class="sg-btn cal-sidebar-toggle" type="button" aria-label="回到今日">今日</button><aside id="cal-controls" class="cal-controls" aria-label="月份導覽">
@@ -360,7 +393,7 @@
         <label class="cal-search"><span>搜尋事件</span><input id="cal-search" type="search" autocomplete="off" spellcheck="false" placeholder="名稱、備註或日期"></label>
         <section class="cal-side-list" aria-labelledby="cal-list-title"><h3 id="cal-list-title">接下來 14 天</h3><ol id="cal-list"></ol></section>
         <button id="cal-export" class="sg-btn cal-side-btn" type="button">匯出 .ics（手機行事曆）</button>
-        </aside><div class="cal-layout"><div class="cal-month-grid"><div class="cal-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div id="cal-scroll" tabindex="0" role="region" aria-label="行事曆，上下捲動瀏覽月份"><div id="cal-days" class="cal-days" aria-label="選擇日期"></div></div></div><section id="cal-detail" class="cal-detail" aria-labelledby="cal-selected"><h2 id="cal-selected"></h2><p id="cal-holiday" class="cal-muted"></p><section class="cal-patient-section" aria-labelledby="cal-patients-title"><h3 id="cal-patients-title">病人回診</h3><ul id="cal-patients"></ul><p id="cal-patient-status" role="status"></p><a href="#cases">個案追蹤</a></section><div id="cal-agenda"></div><button id="cal-day-add" class="sg-btn" type="button">＋ 新增事件</button><button id="cal-day-copy" class="sg-btn" type="button">複製當日行程</button></section></div>
+        </aside><div class="cal-layout"><div class="cal-month-grid"><div class="cal-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div id="cal-scroll" tabindex="0" role="region" aria-label="行事曆，上下捲動瀏覽月份"><div id="cal-days" class="cal-days" aria-label="選擇日期"></div></div></div><section id="cal-detail" class="cal-detail" aria-labelledby="cal-selected"><h2 id="cal-selected"></h2><p id="cal-holiday" class="cal-muted"></p><div class="cal-color-row"><span>日期顏色</span><div id="cal-day-colors" class="cal-swatches" role="radiogroup" aria-label="日期顏色"></div></div><section class="cal-patient-section" aria-labelledby="cal-patients-title"><h3 id="cal-patients-title">病人回診</h3><ul id="cal-patients"></ul><p id="cal-patient-status" role="status"></p><a href="#cases">個案追蹤</a></section><div id="cal-agenda"></div><button id="cal-day-add" class="sg-btn" type="button">＋ 新增事件</button><button id="cal-day-copy" class="sg-btn" type="button">複製當日行程</button></section></div>
       </section>
       <dialog id="cal-day-dialog" class="cal-dialog cal-day-dialog" aria-labelledby="cal-selected"><header class="cal-day-dialog-head"><strong>當日詳情</strong><button id="cal-day-close" type="button" class="sg-btn" aria-label="關閉當日詳情">關閉</button></header><div id="cal-day-content"></div></dialog>
       <dialog id="cal-dialog" class="cal-dialog" aria-labelledby="cal-editor-title"><form id="cal-form"><h2 id="cal-editor-title">新增事件</h2><div class="cal-fields">
@@ -369,6 +402,7 @@
         <label>開始時間<input id="cal-startTime" type="time"></label><label>結束時間<input id="cal-endTime" type="time"></label>
         <label class="cal-full">未指定時間的時段<select id="cal-period"><option value="">全天／未指定</option><option value="AM">上午</option><option value="PM">下午</option></select></label>
         <label class="cal-full">備註<textarea id="cal-notes" rows="3" maxlength="4000"></textarea></label>
+        <fieldset class="cal-full cal-color-field"><legend>顏色</legend><div id="cal-event-colors" class="cal-swatches" role="radiogroup" aria-label="事件顏色"></div></fieldset>
         <label id="cal-repeat-field">重複<select id="cal-repeat"><option value="">不重複</option><option value="weekly">每週</option><option value="biweekly">每兩週</option><option value="monthly">每月（同一天）</option></select></label><label id="cal-until-field">重複到<input id="cal-until" type="date"></label>
       </div><p id="cal-error" role="alert"></p><div class="cal-actions"><button id="cal-delete" type="button" class="sg-btn" hidden>刪除</button><button id="cal-cancel" type="button" class="sg-btn">取消</button><button id="cal-save" type="submit" class="sg-btn sg-primary">儲存</button></div></form></dialog>`;
     for (const name of ['controls']) by('cal-' + name + '-toggle').onclick = () => {
@@ -380,6 +414,7 @@
     by('cal-today').onclick = goToday;by('cal-detail-toggle').onclick = goToday;
     by('cal-day-close').onclick = closeDayDetails;by('cal-day-add').onclick = () => openEditor();
     by('cal-day-copy').onclick = copyDay; by('cal-export').onclick = exportICS;
+    swatches(by('cal-day-colors'), '', id => setDayColor(selected, id), '日期顏色');
     let searchTimer = 0; by('cal-search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { try { renderSideList(events()); } catch (_) { renderSideList(feed?.events || []); } }, 120); });
     by('cal-day-dialog').addEventListener('close',restoreDayDetails);
     let dayPointer = null;
@@ -402,7 +437,7 @@
     by('cal-delete').onclick = () => save(true);
     by('cal-cancel').onclick = () => { if (!saving) by('cal-dialog').close(); };
     by('cal-dialog').addEventListener('cancel', event => { if (saving) event.preventDefault(); });
-    window.ScholarSync.subscribe(key => { if (key === KEY || key === 'scholar-cases-v1') render(); });
+    window.ScholarSync.subscribe(key => { if (key === KEY || key === DAYS || key === 'scholar-cases-v1') render(); });
     let identity = window.ScholarSync.status().user?.uid;
     window.addEventListener('scholar-sync-status', () => {
       const next = window.ScholarSync.status().user?.uid;

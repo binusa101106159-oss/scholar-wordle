@@ -70,3 +70,10 @@ test('.ics export: timed events in Asia/Taipei, others all-day with 上午／下
   assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,3);
   assert.ok(ics.split('\r\n').every(line=>line.length<=75));
 });
+
+test('colours: events take a palette colour only', () => {
+  const {COLORS, colorOf} = require('../calendar/calendar.js');
+  assert.equal(validate(event('c',{color:'blue'})).color,'blue');
+  assert.throws(()=>validate(event('c',{color:'#123456'})),/顏色/);
+  assert.equal(colorOf('red'),'#f87171');assert.equal(colorOf('nope'),'');assert.equal(COLORS.length,9);
+});

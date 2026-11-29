@@ -58,3 +58,17 @@ body[data-game="calendar"]{height:100dvh;min-height:0;overflow:hidden}
 .cal-list-when{font-size:10.5px;color:#9fb6d2;font-variant-numeric:tabular-nums}.cal-list-title{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .cal-side-btn{width:100%;margin-top:12px;font-size:12px}#cal-day-copy{width:100%;min-height:36px;margin-top:8px}
 #cal-repeat-field[hidden],#cal-until-field[hidden]{display:none}
+
+/* 顏色: a day's tile tint (beats holiday／照會／month-start backgrounds) and event colours */
+.cal-days .cal-day.cal-tinted,.cal-days .cal-day.cal-tinted:not(.cal-holiday):not(.cal-consult){background:linear-gradient(145deg,color-mix(in srgb,var(--cal-tint) 34%,transparent),color-mix(in srgb,var(--cal-tint) 16%,transparent));border-color:color-mix(in srgb,var(--cal-tint) 60%,transparent)}
+.cal-days .cal-day.cal-tinted[aria-pressed="true"]{border-color:var(--cal-tint);box-shadow:0 0 0 1px var(--cal-tint)}
+.cal-days .cal-day.cal-tinted .cal-afternoon{border-top-color:color-mix(in srgb,var(--cal-tint) 30%,transparent)}
+.cal-preview.cal-colored{padding-left:5px;border-left:3px solid var(--cal-ev);color:color-mix(in srgb,var(--cal-ev) 55%,#fff)}
+.cal-event.cal-colored{border-left:4px solid var(--cal-ev)}
+.cal-color-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;font-size:12px;color:#a5b4c7}
+.cal-swatches{display:flex;flex-wrap:wrap;gap:6px}
+.cal-swatch{width:24px;height:24px;padding:0;border:2px solid transparent;border-radius:50%;background:var(--cal-sw);cursor:pointer;box-shadow:inset 0 0 0 1px #0004}
+.cal-swatch-none{background:repeating-linear-gradient(135deg,#ffffff22 0 3px,transparent 3px 6px);border-color:#ffffff40}
+.cal-swatch[aria-checked="true"]{border-color:#fff;box-shadow:0 0 0 2px #0b1220,0 0 0 4px #fff}
+.cal-swatch:focus-visible{outline:2px solid #b6d3ff;outline-offset:3px}
+.cal-color-field{margin:0;padding:0;border:0;font-size:13px;color:#bac9dc}.cal-color-field legend{padding:0;margin-bottom:6px}

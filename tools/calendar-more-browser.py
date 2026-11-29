@@ -52,13 +52,28 @@ def main():
      if engine=='chromium':
       page.evaluate("document.getElementById('cal-day-copy').click()");page.wait_for_timeout(200)
       assert page.evaluate("navigator.clipboard.readText()").startswith(page.evaluate("document.getElementById('cal-selected').textContent"))
+     # colours: a day's tile, and an event (an imported roster event gets a personal override)
+     page.evaluate("document.querySelector('#cal-days [data-date=\"2026-12-10\"]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,button:0}))")
+     page.evaluate("ScholarCalendar.show()")
+     page.evaluate("(()=>{const d=document.querySelector('#cal-days [data-date=\"2026-12-10\"]');const r=d.getBoundingClientRect();for(const t of ['pointerdown','pointerup'])d.dispatchEvent(new PointerEvent(t,{bubbles:true,isPrimary:true,button:0,clientX:r.x+5,clientY:r.y+5}));})()");page.wait_for_timeout(300)
+     assert page.evaluate("document.getElementById('cal-selected').textContent")=='2026-12-10'
+     page.evaluate("document.querySelector('#cal-day-colors [data-color=\"green\"]').click()");page.wait_for_timeout(300)
+     assert json.loads(page.evaluate("ScholarStorage.getItem('scholar-calendar-days-v1')"))=={'2026-12-10':{'color':'green'}}
+     tile=page.locator('#cal-days [data-date="2026-12-10"]');assert 'cal-tinted' in tile.get_attribute('class') and page.locator('#cal-day-colors [data-color="green"]').get_attribute('aria-checked')=='true'
+     page.evaluate("[...document.querySelectorAll('#cal-agenda .cal-event')].find(c=>c.textContent.includes('復工訪視')).querySelector('button').click()")
+     page.evaluate("document.querySelector('#cal-event-colors [data-color=\"purple\"]').click()");page.locator('#cal-save').click();page.wait_for_timeout(300)
+     saved=json.loads(page.evaluate("ScholarStorage.getItem('scholar-calendar-events-v1')"));assert any(e.get('title')=='復工訪視（江）' and e.get('color')=='purple' and e.get('source')=='roster' for e in saved.values())
+     assert page.locator('#cal-days [data-date="2026-12-10"] .cal-preview.cal-colored').count()==1
+     if engine=='chromium':page.screenshot(path=str(out/f'colors-{width}.png'))
+     page.evaluate("document.querySelector('#cal-day-colors [data-color=\"\"]').click()");page.wait_for_timeout(300)
+     assert json.loads(page.evaluate("ScholarStorage.getItem('scholar-calendar-days-v1')") or '{}')=={} and 'cal-tinted' not in tile.get_attribute('class')
      # .ics export
      if width<761 and not page.locator('#cal-controls').evaluate("n=>n.classList.contains('cal-sidebar-open')"):page.locator('#cal-controls-toggle').click()
      with page.expect_download() as d:page.locator('#cal-export').click()
      ics=open(d.value.path(),encoding='utf-8').read();assert ics.startswith('BEGIN:VCALENDAR') and '復工訪視' in ics and 'SUMMARY:下午 流病、環職病' in ics and '科會' not in ics,ics[:300]
      assert d.value.suggested_filename=='scholar-calendar.ics'
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-     assert not errors,errors;ctx.close();print(engine,width,'next 14 days / search / jump / weekly repeat ×4 / delete series / copy day / .ics export PASS',flush=True)
+     assert not errors,errors;ctx.close();print(engine,width,'next 14 days / search / jump / weekly repeat ×4 / delete series / copy day / day & event colours / .ics export PASS',flush=True)
     b.close()
  finally:server.shutdown()
 if __name__=='__main__':main()
