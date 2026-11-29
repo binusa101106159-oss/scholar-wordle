@@ -33,7 +33,7 @@ test('the collapsible outline preserves source order and attaches each section t
  const epi=tree.find(h=>h.title==='II. EPIDEMIOLOGY');assert.ok(epi.children.some(h=>h.title==='SOURCES OF BIAS'));
 });
 test('the first five chapters retain their source pages, complete figures, tables and references',()=>{
- assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','c41','c42','c43','c44','c45','appendix-a']);
+ assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','c41','c42','c43','c44','c45','c46','c47','c48','c49','c50','appendix-a']);
  const pages=[6,8,10,6,11],objects=[0,2,2,0,1];
  for(let i=0;i<5;i++){
   const data=JSON.parse(fs.readFileSync(path.join(root,index.chapters[i].file),'utf8'));
@@ -365,4 +365,40 @@ test('responder matrix preserves disaster columns, every x and source footnotes'
  const phases=data.objects.find(o=>o.label==='Table 45–2');for(const phase of ['Predeployment Phase','Deployment Phase','Postdeployment Phase'])assert.match(phases.html,new RegExp(phase));assert.deepEqual(phases.sourcePages,[5,6]);
  assert.ok(data.pages[11].html.includes('ld-native-box'));assert.match(data.pages[11].html,/Scenario: Identifying a trend/);
  const triage=JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id==='c44').file),'utf8')).objects.find(o=>o.label==='Table 44–3');assert.match(triage.html,/>MILD</);assert.match(triage.html,/>MODERATE</);assert.match(triage.html,/>SEVERE</);assert.doesNotMatch(triage.html,/>M I L D</);
+});
+
+
+test('chapters 46–50 preserve all 62 source pages, complete artwork and final references',()=>{
+ const sizes=[11,13,8,20,10],tables=[0,0,1,1,1],figures=[0,0,0,10,0];
+ for(let i=0;i<5;i++){
+  const entry=index.chapters.find(c=>c.id===`c${46+i}`),d=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+  assert.deepEqual(d.pages.map(p=>p.number),Array.from({length:sizes[i]},(_,j)=>j+1));
+  assert.equal(d.objects.filter(o=>o.kind==='table').length,tables[i]);assert.equal(d.objects.filter(o=>o.kind==='figure').length,figures[i]);
+  const html=d.pages.map(p=>p.html).join('');assert.match(html,/REFERENCES/);assert.doesNotMatch(html,/Downloaded|140\.112\.|Access Provided/);
+  for(const o of d.objects){assert.ok(o.title);assert.ok(html.includes(`id="${o.id}"`));}
+  for(const im of html.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,im[1])));
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+ }
+});
+
+test('environmental chapters retain source blank page, screening continuation and complete climate captions',()=>{
+ const get=n=>JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id===`c${n}`).file),'utf8'));
+ assert.equal(get(46).pages[10].blank,true);assert.match(get(46).pages[9].html,/26735429/);
+ const screening=get(48).objects[0];assert.deepEqual(screening.sourcePages,[2,3]);assert.equal((screening.html.match(/<tr>/g)||[]).length,19);
+ assert.match(screening.html,/Household Members’ Occupations and Hobbies/);assert.match(screening.html,/pp. 42-43/);
+ const climate=get(49);
+ for(const n of [3,4,5])assert.deepEqual(climate.objects.find(o=>o.label===`Figure 49–${n}`).sourcePages,[n,n+1]);
+ assert.match(climate.objects.find(o=>o.label==='Figure 49–10').title,/1981–2085/);
+ assert.ok(climate.outline.some(h=>h.title==='Heat stroke'&&h.level===5));
+ assert.match(get(47).pages[12].html,/2014–2019/);assert.match(get(48).pages[7].html,/Lead_Resources/);assert.match(climate.pages[19].html,/31520291/);
+});
+
+test('air pollution table retains seven pollutant rows and separate effects with wrapped text intact',()=>{
+ const d=JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id==='c50').file),'utf8')),t=d.objects[0];
+ assert.equal((t.html.match(/<tr>/g)||[]).length,8);
+ assert.match(t.html,/<p>Increased respiratory symptoms<\/p><p>Decreased lung function<\/p>/);
+ assert.match(t.html,/<p>Increased respiratory symptoms and illnesses in children<\/p>/);
+ assert.match(t.html,/<p>Shorter duration to onset and increased duration of angina in people with CAD<\/p>/);
+ assert.match(t.html,/PM<sub>25<\/sub>/);assert.match(t.html,/parts per billion; ppm, parts per million/);
+ assert.match(d.pages[9].html,/National air quality standards/);
 });

@@ -296,3 +296,31 @@ quick views in Chromium, Firefox and WebKit at 1440/390px, including full table-
 scroll coverage, the bottom of every image, image decode, overflow, word search,
 page jumping and preservation of page-number input while scrolling. `--url <site>`
 repeats on deployment. Authentication is blocked in these public-reader checks.
+
+
+## Chapters 46–50 (batch 10)
+
+`python tools/ladou-build/import_batch10.py <source-folder>` imports the completely
+read and visually reviewed 11/13/8/20/10-page PDFs (62 pages). All 2,259 valid body
+lines match, with no discarded fragments, duplicate overlays or clinical additions.
+Source PDFs, caches and contact sheets remain private.
+
+- Preserve Chapter 46 p.11 as an original blank page; its references end on p.10.
+- Retain all three native tables and ten original image assets, byte for byte.
+- Table 48–1 joins pp.2–3, retaining all eighteen screening rows and the p.3 note.
+- Figures 49–3/4/5 reconnect complete captions with next-page original artwork.
+  Keep all original sources and captions, including the source's Figure 49–10
+  date range and acronym; do not silently substitute editorial corrections.
+- Table 49–1 retains all six exposure pathways and their corresponding columns.
+- Table 50–1 retains all seven pollutant rows and its original abbreviation note.
+  Separate distinct health effects into paragraphs while joining their wrapped
+  continuations. Preserve printed numerical values and subscripts verbatim.
+- Keep all section headings, including the unnumbered Heat stroke subsection,
+  source greenhouse-gas box, and reference links.
+
+`python tools/ladou-build/batch10-browser.py` checks every one of the 62 page
+targets and thirteen quick views through the actual reader in Chromium, Firefox
+and WebKit at 1440/390px. Check all table cells by scrolling, complete image
+bottoms, decoded assets, overflow, word search, page jumps and page-field typing.
+`--url <site>` repeats against deployment. These public-reader checks intentionally
+block authentication and do not validate account login.

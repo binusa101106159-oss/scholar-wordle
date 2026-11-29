@@ -317,6 +317,41 @@
       "file": "ladou/c45-15bad2183fdb487b.json"
     },
     {
+      "id": "c46",
+      "label": "Chapter 46",
+      "title": "Principles of Environmental Health",
+      "pages": 11,
+      "file": "ladou/c46-1f8ce07db244476a.json"
+    },
+    {
+      "id": "c47",
+      "label": "Chapter 47",
+      "title": "International Occupational & Environmental Health",
+      "pages": 13,
+      "file": "ladou/c47-83e78c68c9f5cdef.json"
+    },
+    {
+      "id": "c48",
+      "label": "Chapter 48",
+      "title": "Pediatric Environmental Health",
+      "pages": 8,
+      "file": "ladou/c48-327c9db2fa6614a8.json"
+    },
+    {
+      "id": "c49",
+      "label": "Chapter 49",
+      "title": "Climate Change and Worker Health: Implications for Clinical Practice",
+      "pages": 20,
+      "file": "ladou/c49-3f662bada04f01bf.json"
+    },
+    {
+      "id": "c50",
+      "label": "Chapter 50",
+      "title": "Air Pollution",
+      "pages": 10,
+      "file": "ladou/c50-fee91c892de946df.json"
+    },
+    {
       "id": "appendix-a",
       "label": "Appendix A",
       "title": "Biostatistics & Epidemiology",
