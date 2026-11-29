@@ -107,6 +107,21 @@
       "provisional": false
     },
     {
+      "id": "roster-bb0189610874e1f3f25c",
+      "title": "檢醫部（朱）\n15:30",
+      "date": "2026-11-18",
+      "endDate": "2026-11-18",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-11",
+      "sheet": "202611",
+      "sourceCell": "G58",
+      "provisional": false
+    },
+    {
       "id": "roster-006766e0cf839f4e05d0",
       "title": "照會",
       "date": "2026-11-23",
@@ -237,9 +252,39 @@
       "notes": "月份職務（未指定日期）",
       "source": "roster",
       "sourceMonth": "2026-12",
-      "sheet": "202612（暫）",
+      "sheet": "202612",
       "sourceCell": "N13",
-      "provisional": true
+      "provisional": false
+    },
+    {
+      "id": "roster-38ae9ca8614db462d593",
+      "title": "OFF",
+      "date": "2026-12-01",
+      "endDate": "2026-12-01",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "E6",
+      "provisional": false
+    },
+    {
+      "id": "roster-e45f2084dc862fccecd4",
+      "title": "OFF",
+      "date": "2026-12-01",
+      "endDate": "2026-12-01",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "E15",
+      "provisional": false
     },
     {
       "id": "roster-089eb56555389b46e767",
@@ -252,9 +297,159 @@
       "notes": "",
       "source": "roster",
       "sourceMonth": "2026-12",
-      "sheet": "202612（暫）",
+      "sheet": "202612",
       "sourceCell": "E14",
-      "provisional": true
+      "provisional": false
+    },
+    {
+      "id": "roster-8734f318299e121baeb1",
+      "title": "OFF",
+      "date": "2026-12-02",
+      "endDate": "2026-12-02",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "G6",
+      "provisional": false
+    },
+    {
+      "id": "roster-aa33746a5756c877c40d",
+      "title": "OFF",
+      "date": "2026-12-02",
+      "endDate": "2026-12-02",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "G15",
+      "provisional": false
+    },
+    {
+      "id": "roster-09617028b8652a1adeac",
+      "title": "OFF",
+      "date": "2026-12-03",
+      "endDate": "2026-12-03",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "I6",
+      "provisional": false
+    },
+    {
+      "id": "roster-bf2e2e4856cda0d66f7f",
+      "title": "OFF",
+      "date": "2026-12-03",
+      "endDate": "2026-12-03",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "I15",
+      "provisional": false
+    },
+    {
+      "id": "roster-afffd11be024f44a5faa",
+      "title": "OFF",
+      "date": "2026-12-04",
+      "endDate": "2026-12-04",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "K6",
+      "provisional": false
+    },
+    {
+      "id": "roster-e2de740a7bcb584c8baa",
+      "title": "OFF",
+      "date": "2026-12-04",
+      "endDate": "2026-12-04",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "K15",
+      "provisional": false
+    },
+    {
+      "id": "roster-d423ad3531f17643a6cf",
+      "title": "OFF",
+      "date": "2026-12-07",
+      "endDate": "2026-12-07",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "C27",
+      "provisional": false
+    },
+    {
+      "id": "roster-9bf52edfed2333dd95ac",
+      "title": "OFF",
+      "date": "2026-12-07",
+      "endDate": "2026-12-07",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "C36",
+      "provisional": false
+    },
+    {
+      "id": "roster-75a937131a86cb8111fc",
+      "title": "OFF",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "E27",
+      "provisional": false
+    },
+    {
+      "id": "roster-890bfb4455dca18adff0",
+      "title": "OFF",
+      "date": "2026-12-08",
+      "endDate": "2026-12-08",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "E36",
+      "provisional": false
     },
     {
       "id": "roster-23f705ac23acf2e1b3ce",
@@ -267,9 +462,54 @@
       "notes": "",
       "source": "roster",
       "sourceMonth": "2026-12",
-      "sheet": "202612（暫）",
+      "sheet": "202612",
       "sourceCell": "E34",
-      "provisional": true
+      "provisional": false
+    },
+    {
+      "id": "roster-8044bd6821cc738326e4",
+      "title": "復工訪視（江）",
+      "date": "2026-12-10",
+      "endDate": "2026-12-10",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "I41",
+      "provisional": false
+    },
+    {
+      "id": "roster-0e1986e0e1d652eb87bb",
+      "title": "OFF",
+      "date": "2026-12-11",
+      "endDate": "2026-12-11",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "K27",
+      "provisional": false
+    },
+    {
+      "id": "roster-7f50d0687cc748c79ba9",
+      "title": "OFF",
+      "date": "2026-12-11",
+      "endDate": "2026-12-11",
+      "startTime": "",
+      "endTime": "",
+      "period": "PM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "K36",
+      "provisional": false
     },
     {
       "id": "roster-aa36c6d8ab471d1fa26f",
@@ -282,9 +522,9 @@
       "notes": "",
       "source": "roster",
       "sourceMonth": "2026-12",
-      "sheet": "202612（暫）",
+      "sheet": "202612",
       "sourceCell": "E55",
-      "provisional": true
+      "provisional": false
     },
     {
       "id": "roster-01575eb3dcbe2220fb56",
@@ -297,24 +537,24 @@
       "notes": "",
       "source": "roster",
       "sourceMonth": "2026-12",
-      "sheet": "202612（暫）",
+      "sheet": "202612",
       "sourceCell": "E76",
-      "provisional": true
+      "provisional": false
     }
   ],
   "months": {
     "2026-11": {
       "sheet": "202611",
       "provisional": false,
-      "count": 15
+      "count": 16
     },
     "2026-12": {
-      "sheet": "202612（暫）",
-      "provisional": true,
-      "count": 5
+      "sheet": "202612",
+      "provisional": false,
+      "count": 20
     }
   },
   "owner": "其家",
   "sourceUrl": "https://docs.google.com/spreadsheets/d/1h9E8meiqYRY_9Ux03lE2J6FDCuOH4zE7cqDEb2aL_M8/edit",
-  "updatedAt": "2026-11-07T23:14:11.986360+00:00"
+  "updatedAt": "2026-11-29T18:05:26.345802+00:00"
 }
