@@ -33,7 +33,7 @@ test('the collapsible outline preserves source order and attaches each section t
  const epi=tree.find(h=>h.title==='II. EPIDEMIOLOGY');assert.ok(epi.children.some(h=>h.title==='SOURCES OF BIAS'));
 });
 test('the first five chapters retain their source pages, complete figures, tables and references',()=>{
- assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','c41','c42','c43','c44','c45','c46','c47','c48','c49','c50','appendix-a']);
+ assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','c41','c42','c43','c44','c45','c46','c47','c48','c49','c50','c51','c52','c53','c54','c55','appendix-a']);
  const pages=[6,8,10,6,11],objects=[0,2,2,0,1];
  for(let i=0;i<5;i++){
   const data=JSON.parse(fs.readFileSync(path.join(root,index.chapters[i].file),'utf8'));
@@ -401,4 +401,42 @@ test('air pollution table retains seven pollutant rows and separate effects with
  assert.match(t.html,/<p>Shorter duration to onset and increased duration of angina in people with CAD<\/p>/);
  assert.match(t.html,/PM<sub>25<\/sub>/);assert.match(t.html,/parts per billion; ppm, parts per million/);
  assert.match(d.pages[9].html,/National air quality standards/);
+});
+
+
+test('chapters 51–55 preserve all 82 pages, complete source objects and final references',()=>{
+ const sizes=[16,25,14,9,18],tables=[2,12,3,0,4],figures=[2,3,1,0,2];
+ for(let i=0;i<5;i++){
+  const e=index.chapters.find(c=>c.id===`c${51+i}`),d=JSON.parse(fs.readFileSync(path.join(root,e.file),'utf8'));
+  assert.deepEqual(d.pages.map(p=>p.number),Array.from({length:sizes[i]},(_,j)=>j+1));
+  assert.equal(d.objects.filter(o=>o.kind==='table').length,tables[i]);assert.equal(d.objects.filter(o=>o.kind==='figure').length,figures[i]);
+  const html=d.pages.map(p=>p.html).join('');assert.match(html,/REFERENCES/);assert.doesNotMatch(html,/Downloaded|140\.112\.|Access Provided/);
+  for(const o of d.objects){assert.ok(o.title);assert.ok(html.includes(`id="${o.id}"`));}
+  for(const im of html.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,im[1])));
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+ }
+});
+
+test('water and emergency-response tables keep all original entries, ordering and source notes',()=>{
+ const get=n=>JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id===`c${n}`).file),'utf8'));
+ const object=(n,k)=>get(n).objects.find(o=>o.label===`Table ${n}–${k}`);
+ assert.equal((object(51,1).html.match(/<tr>/g)||[]).length,21);
+ assert.equal((object(51,2).html.match(/<tr>/g)||[]).length,8);assert.match(object(51,2).html,/severely compromised immune systems/);
+ const guidance=object(52,1);assert.match(guidance.html,/<p>Annual mean<\/p><p>24 h<\/p>/);assert.match(guidance.html,/<p>10<\/p><p>25<\/p>/);
+ assert.equal((object(52,5).html.match(/<tr>/g)||[]).length,5);assert.equal((object(52,6).html.match(/<tr>/g)||[]).length,4);
+ const exclusions=object(52,9).html;assert.equal((exclusions.match(/<li>/g)||[]).length,9);
+ assert.ok(exclusions.indexOf('Wood preservatives')<exclusions.indexOf('Agricultural waste'));
+ assert.equal((object(52,11).html.match(/<tr>/g)||[]).length,21);assert.match(object(52,11).html,/Hexachlorobutadiene/);
+ assert.equal((object(52,12).html.match(/<tr>/g)||[]).length,12);
+ assert.match(get(51).pages[15].html,/dwq_guidelines/);assert.match(get(52).pages[24].html,/31974246/);assert.match(get(53).pages[13].html,/29398406/);assert.match(get(54).pages[8].html,/30088144/);
+});
+
+test('health risk chapter joins its full PBPK image once and retains equations and five endpoint footnotes',()=>{
+ const e=index.chapters.find(c=>c.id==='c55'),d=JSON.parse(fs.readFileSync(path.join(root,e.file),'utf8'));
+ const f=d.objects.find(o=>o.label==='Figure 55–2');assert.deepEqual(f.sourcePages,[9,10]);assert.equal((f.html.match(/<img /g)||[]).length,1);assert.match(f.title,/excrete the chemical of interest/);
+ for(const n of [14,15])assert.match(d.pages[n-1].html,/<img class="ld-equation"/);
+ const t=d.objects.find(o=>o.label==='Table 55–3');assert.deepEqual(t.sourcePages,[4,5,6]);assert.equal((t.html.match(/<tr>/g)||[]).length,19);
+ assert.match(t.html,/colspan="3"/);assert.match(t.html,/rowspan="2"/);
+ for(const phrase of ['Legend:','By definition','single in utero exposure','Genetic toxicity endpoints','Single-dose irradiation','diethylstilbestrol'])assert.ok(t.html.includes(phrase),phrase);
+ assert.match(d.pages[17].html,/dwtable2018/);
 });

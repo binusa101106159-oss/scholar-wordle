@@ -352,6 +352,41 @@
       "file": "ladou/c50-fee91c892de946df.json"
     },
     {
+      "id": "c51",
+      "label": "Chapter 51",
+      "title": "Water Pollution",
+      "pages": 16,
+      "file": "ladou/c51-f7b8382d458ec71c.json"
+    },
+    {
+      "id": "c52",
+      "label": "Chapter 52",
+      "title": "Industrial Emissions, Accidental Releases, & Hazardous Waste",
+      "pages": 25,
+      "file": "ladou/c52-b58bc4d35f263f64.json"
+    },
+    {
+      "id": "c53",
+      "label": "Chapter 53",
+      "title": "Building-Related Illness",
+      "pages": 14,
+      "file": "ladou/c53-25face1aa53ffb15.json"
+    },
+    {
+      "id": "c54",
+      "label": "Chapter 54",
+      "title": "Multiple Chemical Sensitivity",
+      "pages": 9,
+      "file": "ladou/c54-0d65e7aacaa21fd9.json"
+    },
+    {
+      "id": "c55",
+      "label": "Chapter 55",
+      "title": "Health Risk Assessment",
+      "pages": 18,
+      "file": "ladou/c55-a07505ccc9126b42.json"
+    },
+    {
       "id": "appendix-a",
       "label": "Appendix A",
       "title": "Biostatistics & Epidemiology",

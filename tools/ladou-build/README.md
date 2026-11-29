@@ -324,3 +324,36 @@ and WebKit at 1440/390px. Check all table cells by scrolling, complete image
 bottoms, decoded assets, overflow, word search, page jumps and page-field typing.
 `--url <site>` repeats against deployment. These public-reader checks intentionally
 block authentication and do not validate account login.
+
+
+## Chapters 51–55 (batch 11)
+
+`python tools/ladou-build/import_batch11.py <source-folder>` imports the completely
+read and visually reviewed 16/25/14/9/18-page PDFs (82 pages). All 3,162 valid body
+lines match; no source text is discarded or clinically supplemented. No source
+PDFs or private source caches, contact sheets and browser captures are published.
+
+- Retain 21 native tables, eight numbered figures, and two original inline equations.
+- Retain all twenty comparison substances in Table 51–1 and all seven biological
+  contaminants plus notes a–c in Table 51–2. Figures 51–1/2 join next-page artwork.
+- Tables 52–1/3/4 preserve separate value/capability/chemical entries within each
+  printed cell. Tables 52–5/6 retain all five/four independent items. Table 52–9
+  preserves its two source bullet columns in column order. Keep all twenty ranked
+  substances in Table 52–11 and all eleven treatment entries in Table 52–12.
+- Table 53–1 retains the classification's indentation. Table 53–2 preserves separate
+  guidelines and corresponding comments. Table 53–3 retains each contributing
+  factor. Figure 53–1 retains its full next-page original diagram.
+- Preserve Chapter 52's source section hierarchy and Chapter 54's smaller headings.
+- Table 55–3 joins its p.4 caption, p.5 two-level header/17 endpoint rows and p.6
+  legend and five footnotes, preserving signs, superscripts and merged header cells.
+- Figure 55–2 is one complete original image painted across pp.9–10 in the PDF;
+  publish its identical original bytes once per figure, not two duplicate panels.
+- Retain both DBCP equation images, at their native width, in their pp.14/15 narrative
+  positions. Preserve historical source values, nomenclature and references verbatim.
+
+`python tools/ladou-build/batch11-browser.py` exercises all 82 source page targets,
+29 quick views, every table cell via scrolling, every image bottom and both inline
+equations in Chromium, Firefox and WebKit at 1440/390px. Also check image decoding,
+overflow, word search, page jumping and page-number input while scrolling.
+`--url <site>` repeats against deployment. Authentication is intentionally blocked
+in these public-reader checks; they do not validate account login.
