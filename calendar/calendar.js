@@ -27,7 +27,57 @@
     const end = date === event.endDate ? event.endTime || (event.date === event.endDate ? start : '23:59') : '23:59';
     return [start < '12:00' ? 'AM' : null, end > '12:00' || start >= '12:00' ? 'PM' : null].filter(Boolean);
   }
-  if (typeof module === 'object' && module.exports) module.exports = {validate, combine, covers, dayParts};
+  const addDays = (value, days) => { const d = new Date(value + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+  const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  // 重複: copies of a new event every week, two weeks or month (same day; months without that day are skipped), up to
+  // and including `until`, at most 100. Each copy is its own event sharing a seriesId, so one can be edited alone.
+  function repeatDates(date, rule, until) {
+    if (!rule || !dateOK(until) || until <= date) return [date];
+    const out = [date], [y, m, d] = date.split('-').map(Number);
+    for (let k = 1; out.length < 100; k++) {
+      let next;
+      if (rule === 'weekly' || rule === 'biweekly') next = addDays(date, k * (rule === 'weekly' ? 7 : 14));
+      else if (rule === 'monthly') { const t = new Date(Date.UTC(y, m - 1 + k, d)); if (t.getUTCDate() !== d) continue; next = t.toISOString().slice(0, 10); }
+      else break;
+      if (next > until) break;
+      out.push(next);
+    }
+    return out;
+  }
+  function expandRepeat(event, rule, until) {
+    const dates = repeatDates(event.date, rule, until);
+    if (dates.length < 2) return [event];
+    const span = daysBetween(event.date, event.endDate);
+    return dates.map((date, i) => ({ ...event, id: i ? event.id + '-r' + i : event.id, seriesId: event.id, date, endDate: addDays(date, span) }));
+  }
+  // 搜尋: every word must appear in the title, notes or date (case and full-/half-width insensitive)
+  const fold = text => String(text || '').normalize('NFKC').toLowerCase();
+  function searchEvents(list, query) {
+    const words = fold(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return list.filter(event => { const hay = fold([event.title, event.notes, event.date, event.date.replace(/-/g, '/')].join(' ')); return words.every(w => hay.includes(w)); });
+  }
+  // 匯出: an .ics file (Asia/Taipei). Events without a clock time become all-day; 上午／下午 go in front of the title.
+  function toICS(list, stamp = new Date()) {
+    const esc = t => String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    const day = v => v.replace(/-/g, ''), utc = stamp.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const fold75 = line => { const out = []; let rest = line; while (rest.length > 70) { out.push(rest.slice(0, 70)); rest = ' ' + rest.slice(70); } out.push(rest); return out.join('\r\n'); };
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Scholar//Calendar//ZH-TW', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Scholar 行事曆', 'X-WR-TIMEZONE:Asia/Taipei',
+      'BEGIN:VTIMEZONE', 'TZID:Asia/Taipei', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0800', 'TZOFFSETTO:+0800', 'TZNAME:CST', 'END:STANDARD', 'END:VTIMEZONE'];
+    for (const e of list) {
+      const title = (e.startTime ? '' : e.period === 'AM' ? '上午 ' : e.period === 'PM' ? '下午 ' : '') + e.title.replace(/\s*\n\s*/g, ' ');
+      lines.push('BEGIN:VEVENT', 'UID:' + e.id + '@scholar-calendar', 'DTSTAMP:' + utc, 'SUMMARY:' + esc(title));
+      if (e.startTime) {
+        const endDate = e.endTime ? e.endDate : e.date, endTime = e.endTime || e.startTime;
+        lines.push('DTSTART;TZID=Asia/Taipei:' + day(e.date) + 'T' + e.startTime.replace(':', '') + '00', 'DTEND;TZID=Asia/Taipei:' + day(endDate) + 'T' + endTime.replace(':', '') + '00');
+      } else lines.push('DTSTART;VALUE=DATE:' + day(e.date), 'DTEND;VALUE=DATE:' + day(addDays(e.endDate, 1)));
+      if (e.notes) lines.push('DESCRIPTION:' + esc(e.notes));
+      lines.push('END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    return lines.map(fold75).join('\r\n') + '\r\n';
+  }
+  if (typeof module === 'object' && module.exports) module.exports = {validate, combine, covers, dayParts, repeatDates, expandRepeat, searchEvents, toICS};
   if (typeof document === 'undefined') return;
   const by = id => document.getElementById(id);
   const localDate = () => { const now = new Date(); return [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-'); };
@@ -205,6 +255,41 @@
       const edit = element('button', '編輯事件', 'sg-btn'); edit.type = 'button'; edit.disabled = !readable;
       edit.onclick = () => openEditor(event); card.append(edit); agenda.append(card);
     }
+    renderSideList(all);
+  }
+  // Sidebar: search results, or the next 14 days when the box is empty. A row opens its day.
+  function renderSideList(all) {
+    const box = by('cal-list'), query = by('cal-search').value.trim(), today = localDate();
+    let rows, title;
+    if (query) { rows = searchEvents(all, query); title = rows.length ? '找到 ' + rows.length + ' 筆' : '沒有符合的事件'; }
+    else { const end = addDays(today, 13); rows = all.filter(e => e.endDate >= today && e.date <= end); title = '接下來 14 天'; }
+    by('cal-list-title').textContent = title;
+    box.replaceChildren(...rows.slice(0, 80).map(event => {
+      const item = document.createElement('li'), go = element('button', '', 'cal-list-item'); go.type = 'button';
+      go.append(element('span', event.date.slice(5).replace('-', '/') + (event.date !== event.endDate ? '–' + event.endDate.slice(5).replace('-', '/') : '') + ' · ' + (event.startTime || (event.period === 'AM' ? '上午' : event.period === 'PM' ? '下午' : '全天')), 'cal-list-when'), element('span', event.title.replace(/\s*\n\s*/g, ' '), 'cal-list-title'));
+      go.onclick = () => jumpTo(query ? event.date : (event.date < today ? today : event.date));
+      item.append(go); return item;
+    }));
+    if (!rows.length && !query) box.append(element('li', '沒有排定的事件。', 'cal-muted'));
+  }
+  function jumpTo(date) {
+    prepareDate(date); render();
+    const day = by('cal-days').querySelector(`[data-date="${date}"]`), viewport = by('cal-scroll');
+    if (day) { const box = day.getBoundingClientRect(), view = viewport.getBoundingClientRect(); viewport.scrollTop += box.top - view.top - Math.max(0, (viewport.clientHeight - box.height) / 2); }
+    if (mobileCalendar()) { by('cal-controls').classList.remove('cal-sidebar-open'); by('cal-controls-toggle').setAttribute('aria-expanded', 'false'); openDayDetails(); }
+  }
+  function exportICS() {
+    let list; try { list = events(); } catch (_) { list = feed?.events || []; }
+    const blob = new Blob([toICS(list)], { type: 'text/calendar;charset=utf-8' }), link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = 'scholar-calendar.ics'; document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    say('已匯出 ' + list.length + ' 筆事件（不含病人回診）。');
+  }
+  async function copyDay() {
+    let list; try { list = events(); } catch (_) { list = feed?.events || []; }
+    const day = list.filter(e => covers(e, selected));
+    const text = selected + '\n' + (day.length ? day.map(e => '・' + (e.startTime ? e.startTime + (e.endTime ? '–' + e.endTime : '') : e.period === 'AM' ? '上午' : e.period === 'PM' ? '下午' : '全天') + ' ' + e.title.replace(/\s*\n\s*/g, ' ')).join('\n') : '（無事件）');
+    try { await navigator.clipboard.writeText(text); say('已複製 ' + selected + ' 的行程。'); } catch (_) { say('無法自動複製。'); }
   }
   const mobileCalendar = () => matchMedia('(max-width:760px), (pointer:coarse)').matches;
   function closeDayDetails() { if (by('cal-day-dialog').open) by('cal-day-dialog').close(); }
@@ -231,11 +316,12 @@
     by('cal-editor-title').textContent = event ? '編輯事件' : '新增事件';
     for (const field of ['title','date','endDate','startTime','endTime','period','notes']) by('cal-' + field).value = event?.[field] || (field === 'date' || field === 'endDate' ? selected : '');
     by('cal-delete').hidden = !event;
+    by('cal-repeat-field').hidden = by('cal-until-field').hidden = Boolean(event);by('cal-repeat').value = '';by('cal-until').value = '';
     by('cal-dialog').showModal(); by('cal-title').focus();
   }
   async function persist(event) {
     if (!window.ScholarSync.status().user) throw Error('請先登入，才能儲存個人事件並跨裝置同步。');
-    const data = read(); data[event.id] = event;
+    const data = read(); for (const one of [].concat(event)) data[one.id] = one;
     await window.ScholarStorage.setConfirmed(KEY, JSON.stringify(data));
   }
   async function save(remove = false) {
@@ -244,14 +330,25 @@
     saving = true; by('cal-save').disabled = true; by('cal-delete').disabled = true;
     try {
       const event = { ...(editing || {}), id: editing?.id || crypto.randomUUID(), source: editing?.source || 'manual' };
-      if (remove) event.deleted = true;
-      else {
+      let batch = [event];
+      if (remove) {
+        event.deleted = true;
+        // a repeated event: offer to remove the whole series
+        if (event.seriesId) {
+          const others = Object.values(read()).filter(e => !e.deleted && e.seriesId === event.seriesId && e.id !== event.id);
+          if (others.length && confirm('同一系列還有 ' + others.length + ' 筆，要一起刪除嗎？（取消＝只刪這一筆）')) batch = batch.concat(others.map(e => ({ ...e, deleted: true })));
+        }
+      } else {
         for (const field of ['title','date','endDate','startTime','endTime','period','notes']) event[field] = by('cal-' + field).value.trim();
         validate(event);
+        if (!editing && by('cal-repeat').value) {
+          if (!by('cal-until').value || by('cal-until').value <= event.date) throw Error('請填寫晚於開始日期的「重複到」日期。');
+          batch = expandRepeat(event, by('cal-repeat').value, by('cal-until').value); batch.forEach(validate);
+        }
       }
-      await persist(event);
+      await persist(batch);
       if (!remove) prepareDate(event.date);
-      by('cal-dialog').close(); render(); say(remove ? '已刪除事件。' : '事件已儲存至帳號。');
+      by('cal-dialog').close(); render(); say(remove ? (batch.length > 1 ? '已刪除 ' + batch.length + ' 筆事件。' : '已刪除事件。') : batch.length > 1 ? '已新增 ' + batch.length + ' 筆重複事件。' : '事件已儲存至帳號。');
     } catch (error) { by('cal-error').textContent = error.message || '無法儲存，填寫內容仍保留。'; }
     finally { saving = false; by('cal-save').disabled = false; by('cal-delete').disabled = false; }
   }
@@ -260,7 +357,10 @@
       <section class="cal-shell"><button id="cal-controls-toggle" class="sg-btn cal-sidebar-toggle" type="button" aria-expanded="false" aria-controls="cal-controls">月份</button><button id="cal-detail-toggle" class="sg-btn cal-sidebar-toggle" type="button" aria-label="回到今日">今日</button><aside id="cal-controls" class="cal-controls" aria-label="月份導覽">
         <div class="cal-tools"><button id="cal-prev" class="sg-btn" type="button" aria-label="上個月">‹</button><label>月份 <input id="cal-month" type="month"></label><button id="cal-next" class="sg-btn" type="button" aria-label="下個月">›</button><button id="cal-today" class="sg-btn" type="button">今天</button></div>
         <p id="cal-cases-warning" hidden></p><p id="cal-status" role="status" aria-live="polite"></p>
-        </aside><div class="cal-layout"><div class="cal-month-grid"><div class="cal-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div id="cal-scroll" tabindex="0" role="region" aria-label="行事曆，上下捲動瀏覽月份"><div id="cal-days" class="cal-days" aria-label="選擇日期"></div></div></div><section id="cal-detail" class="cal-detail" aria-labelledby="cal-selected"><h2 id="cal-selected"></h2><p id="cal-holiday" class="cal-muted"></p><section class="cal-patient-section" aria-labelledby="cal-patients-title"><h3 id="cal-patients-title">病人回診</h3><ul id="cal-patients"></ul><p id="cal-patient-status" role="status"></p><a href="#cases">個案追蹤</a></section><div id="cal-agenda"></div><button id="cal-day-add" class="sg-btn" type="button">＋ 新增事件</button></section></div>
+        <label class="cal-search"><span>搜尋事件</span><input id="cal-search" type="search" autocomplete="off" spellcheck="false" placeholder="名稱、備註或日期"></label>
+        <section class="cal-side-list" aria-labelledby="cal-list-title"><h3 id="cal-list-title">接下來 14 天</h3><ol id="cal-list"></ol></section>
+        <button id="cal-export" class="sg-btn cal-side-btn" type="button">匯出 .ics（手機行事曆）</button>
+        </aside><div class="cal-layout"><div class="cal-month-grid"><div class="cal-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div id="cal-scroll" tabindex="0" role="region" aria-label="行事曆，上下捲動瀏覽月份"><div id="cal-days" class="cal-days" aria-label="選擇日期"></div></div></div><section id="cal-detail" class="cal-detail" aria-labelledby="cal-selected"><h2 id="cal-selected"></h2><p id="cal-holiday" class="cal-muted"></p><section class="cal-patient-section" aria-labelledby="cal-patients-title"><h3 id="cal-patients-title">病人回診</h3><ul id="cal-patients"></ul><p id="cal-patient-status" role="status"></p><a href="#cases">個案追蹤</a></section><div id="cal-agenda"></div><button id="cal-day-add" class="sg-btn" type="button">＋ 新增事件</button><button id="cal-day-copy" class="sg-btn" type="button">複製當日行程</button></section></div>
       </section>
       <dialog id="cal-day-dialog" class="cal-dialog cal-day-dialog" aria-labelledby="cal-selected"><header class="cal-day-dialog-head"><strong>當日詳情</strong><button id="cal-day-close" type="button" class="sg-btn" aria-label="關閉當日詳情">關閉</button></header><div id="cal-day-content"></div></dialog>
       <dialog id="cal-dialog" class="cal-dialog" aria-labelledby="cal-editor-title"><form id="cal-form"><h2 id="cal-editor-title">新增事件</h2><div class="cal-fields">
@@ -269,6 +369,7 @@
         <label>開始時間<input id="cal-startTime" type="time"></label><label>結束時間<input id="cal-endTime" type="time"></label>
         <label class="cal-full">未指定時間的時段<select id="cal-period"><option value="">全天／未指定</option><option value="AM">上午</option><option value="PM">下午</option></select></label>
         <label class="cal-full">備註<textarea id="cal-notes" rows="3" maxlength="4000"></textarea></label>
+        <label id="cal-repeat-field">重複<select id="cal-repeat"><option value="">不重複</option><option value="weekly">每週</option><option value="biweekly">每兩週</option><option value="monthly">每月（同一天）</option></select></label><label id="cal-until-field">重複到<input id="cal-until" type="date"></label>
       </div><p id="cal-error" role="alert"></p><div class="cal-actions"><button id="cal-delete" type="button" class="sg-btn" hidden>刪除</button><button id="cal-cancel" type="button" class="sg-btn">取消</button><button id="cal-save" type="submit" class="sg-btn sg-primary">儲存</button></div></form></dialog>`;
     for (const name of ['controls']) by('cal-' + name + '-toggle').onclick = () => {
       const toggle = by('cal-' + name + '-toggle'), open = toggle.getAttribute('aria-expanded') !== 'true';
@@ -278,6 +379,8 @@
     by('cal-month').onchange = event => setMonth(event.target.value);
     by('cal-today').onclick = goToday;by('cal-detail-toggle').onclick = goToday;
     by('cal-day-close').onclick = closeDayDetails;by('cal-day-add').onclick = () => openEditor();
+    by('cal-day-copy').onclick = copyDay; by('cal-export').onclick = exportICS;
+    let searchTimer = 0; by('cal-search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { try { renderSideList(events()); } catch (_) { renderSideList(feed?.events || []); } }, 120); });
     by('cal-day-dialog').addEventListener('close',restoreDayDetails);
     let dayPointer = null;
     by('cal-days').onpointerdown = event => {

@@ -39,3 +39,34 @@ test('day halves handle source periods, noon crossings and overnight events', ()
   assert.deepEqual(dayParts(night,date),['PM']);
   assert.deepEqual(dayParts(night,'2026-11-13'),['AM']);
 });
+
+test('repeat: weekly, every two weeks and monthly copies up to the end date, sharing a series', () => {
+  const {repeatDates, expandRepeat} = require('../calendar/calendar.js');
+  assert.deepEqual(repeatDates('2026-12-01','weekly','2026-12-22'),['2026-12-01','2026-12-08','2026-12-15','2026-12-22']);
+  assert.deepEqual(repeatDates('2026-12-01','biweekly','2027-01-12'),['2026-12-01','2026-12-15','2026-12-29','2027-01-12']);
+  // months without the 31st are skipped, not moved
+  assert.deepEqual(repeatDates('2026-01-31','monthly','2026-06-30'),['2026-01-31','2026-03-31','2026-05-31']);
+  assert.deepEqual(repeatDates('2026-12-01','',''),['2026-12-01']);assert.deepEqual(repeatDates('2026-12-01','weekly','2026-11-01'),['2026-12-01']);
+  assert.equal(repeatDates('2026-01-01','weekly','2030-01-01').length,100);
+  const copies=expandRepeat(event('s',{date:'2026-12-01',endDate:'2026-12-02'}),'weekly','2026-12-15');
+  assert.deepEqual(copies.map(e=>[e.id,e.seriesId,e.date,e.endDate]),[['s','s','2026-12-01','2026-12-02'],['s-r1','s','2026-12-08','2026-12-09'],['s-r2','s','2026-12-15','2026-12-16']]);
+  copies.forEach(validate);
+});
+test('search matches every word in title, notes or date', () => {
+  const {searchEvents} = require('../calendar/calendar.js');
+  const list=[event('a',{title:'流病、環職病',date:'2026-12-01',endDate:'2026-12-01'}),event('b',{title:'復工訪視（江）',notes:'台北廠',date:'2026-12-10',endDate:'2026-12-10'}),event('c',{title:'法鑑',date:'2026-12-01',endDate:'2026-12-31'})];
+  assert.deepEqual(searchEvents(list,'流病').map(e=>e.id),['a']);
+  assert.deepEqual(searchEvents(list,'訪視 台北').map(e=>e.id),['b']);
+  assert.deepEqual(searchEvents(list,'12/01').map(e=>e.id).sort(),['a','c']);
+  assert.deepEqual(searchEvents(list,'  '),[]);
+});
+test('.ics export: timed events in Asia/Taipei, others all-day with 上午／下午, text escaped, lines folded', () => {
+  const {toICS} = require('../calendar/calendar.js');
+  const ics=toICS([event('t',{title:'會議, A; B',startTime:'13:30',endTime:'15:00',period:'',notes:'第一行\n第二行'}),event('p',{title:'流病',period:'PM'}),event('m',{title:'法鑑',period:'',date:'2026-12-01',endDate:'2026-12-31'})],new Date('2026-11-30T00:00:00Z'));
+  assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n'));
+  assert.match(ics,/SUMMARY:會議\\, A\\; B\r\nDTSTART;TZID=Asia\/Taipei:20261112T133000\r\nDTEND;TZID=Asia\/Taipei:20261112T150000\r\nDESCRIPTION:第一行\\n第二行/);
+  assert.match(ics,/SUMMARY:下午 流病\r\nDTSTART;VALUE=DATE:20261112\r\nDTEND;VALUE=DATE:20261113/);
+  assert.match(ics,/SUMMARY:法鑑\r\nDTSTART;VALUE=DATE:20261201\r\nDTEND;VALUE=DATE:20270101/);
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,3);
+  assert.ok(ics.split('\r\n').every(line=>line.length<=75));
+});

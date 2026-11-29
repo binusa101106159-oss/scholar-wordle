@@ -50,3 +50,11 @@ body[data-game="calendar"]{height:100dvh;min-height:0;overflow:hidden}
 .cal-sidebar-toggle{display:none!important}@media(max-width:760px){.cal-sidebar-toggle{display:block!important}}
 
 .cal-day-dialog{width:min(560px,calc(100vw - 24px));padding:18px}.cal-day-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.cal-day-dialog-head strong{font-size:15px;color:#bdcfe4}.cal-day-dialog #cal-detail{display:block;position:static;width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}.cal-day-dialog #cal-agenda{display:block}#cal-day-add{width:100%;min-height:44px;margin-top:12px}.cal-day-dialog .cal-patient-section{margin-bottom:14px}
+
+/* Sidebar: search, next 14 days, export; day detail: copy */
+.cal-search{display:grid;gap:5px;margin:12px 0 0;font-size:12px;color:#a5b4c7}.cal-search input{width:100%;box-sizing:border-box;min-height:34px;padding:6px 10px;border:1px solid #bdd8ff40;border-radius:10px;background:#ffffff08;color:inherit;font:inherit;font-size:14px}
+.cal-side-list h3{margin:14px 0 6px;font-size:12px;font-weight:600;color:#bfd5ee}.cal-side-list ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cal-list-item{display:grid;gap:1px;width:100%;padding:6px 8px;border:1px solid transparent;border-radius:10px;background:#ffffff05;color:inherit;text-align:left;font:inherit;cursor:pointer}.cal-list-item:hover,.cal-list-item:focus-visible{border-color:#a9c8ff55;background:#a9c8ff12;outline:none}
+.cal-list-when{font-size:10.5px;color:#9fb6d2;font-variant-numeric:tabular-nums}.cal-list-title{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.cal-side-btn{width:100%;margin-top:12px;font-size:12px}#cal-day-copy{width:100%;min-height:36px;margin-top:8px}
+#cal-repeat-field[hidden],#cal-until-field[hidden]{display:none}
