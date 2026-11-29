@@ -29,7 +29,8 @@ def convert(tab):
 
     def add(title, date, finish, slot, cell, monthly=False):
         title = str(title).strip()
-        if not title or '門診' in title:
+        # 門診R／門診Leader stay out; 門診支援 (covering another clinic) is a real assignment and comes in.
+        if not title or ('門診' in title and '支援' not in title):
             return
         identity = '|'.join([month, date, finish, slot, title])
         ident = 'roster-' + hashlib.sha256(identity.encode()).hexdigest()[:20]

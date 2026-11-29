@@ -21,8 +21,8 @@ test('monthly roles include both endpoint days, outside dates excluded', () => {
 });
 test('roster contains only this owner from November onward; December is the final 202612 sheet', () => {
   const feed=require('../calendar/roster.json');
-  assert.equal(feed.owner,'其家'); assert.equal(feed.months['2026-11'].count,16); assert.equal(feed.months['2026-12'].count,20); assert.equal(feed.months['2026-12'].sheet,'202612');
-  assert.ok(feed.events.every(e=>e.date>='2026-11-01' && !e.title.includes('門診')));
+  assert.equal(feed.owner,'其家'); assert.equal(feed.months['2026-11'].count,16); assert.equal(feed.months['2026-12'].count,22); assert.equal(feed.months['2026-12'].sheet,'202612');
+  assert.ok(feed.events.every(e=>e.date>='2026-11-01' && (!e.title.includes('門診') || e.title === '門診支援')));
   assert.equal(feed.events.filter(e=>e.title==='照會').length,5);
   assert.ok(feed.events.filter(e=>e.date.startsWith('2026-12')).every(e=>!e.provisional));
   feed.events.forEach(validate);

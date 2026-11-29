@@ -527,6 +527,21 @@
       "provisional": false
     },
     {
+      "id": "roster-e8d7cac2187b0b83175a",
+      "title": "門診支援",
+      "date": "2026-12-17",
+      "endDate": "2026-12-17",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "I53",
+      "provisional": false
+    },
+    {
       "id": "roster-01575eb3dcbe2220fb56",
       "title": "流病、環職病\n（期末考週）",
       "date": "2026-12-22",
@@ -540,6 +555,21 @@
       "sheet": "202612",
       "sourceCell": "E76",
       "provisional": false
+    },
+    {
+      "id": "roster-3bdcd61bbdae256ec246",
+      "title": "門診支援",
+      "date": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "",
+      "endTime": "",
+      "period": "AM",
+      "notes": "",
+      "source": "roster",
+      "sourceMonth": "2026-12",
+      "sheet": "202612",
+      "sourceCell": "I74",
+      "provisional": false
     }
   ],
   "months": {
@@ -551,10 +581,10 @@
     "2026-12": {
       "sheet": "202612",
       "provisional": false,
-      "count": 20
+      "count": 22
     }
   },
   "owner": "其家",
   "sourceUrl": "https://docs.google.com/spreadsheets/d/1h9E8meiqYRY_9Ux03lE2J6FDCuOH4zE7cqDEb2aL_M8/edit",
-  "updatedAt": "2026-11-29T18:05:26.345802+00:00"
+  "updatedAt": "2026-11-29T23:53:00.048001+00:00"
 }

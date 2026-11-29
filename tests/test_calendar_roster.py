@@ -15,12 +15,14 @@ class CalendarRosterTests(unittest.TestCase):
             ['日期', None, '12/31', None, '1/1'],
             ['照會', None, '其家', None, '其家'],
             ['AM', None, '門診Leader', '其家'],
+            [None, None, '門診R', '其家、肇珉'],
+            [None, None, '門診支援', '其家'],
             [None, None, '法鑑（杜）', '其家'],
             ['PM', None, '14:00-15:30 聯討', '其家'],
             [None, None, '不是本人', '其家庭'],
         ])
         events = roster.convert(tab)
-        self.assertEqual({e['title'] for e in events}, {'照會', '法鑑（杜）', '14:00-15:30 聯討'})
+        self.assertEqual({e['title'] for e in events}, {'照會', '門診支援', '法鑑（杜）', '14:00-15:30 聯討'})
         self.assertTrue(all(e['date'] == '2026-12-31' for e in events))
         self.assertEqual(next(e['startTime'] for e in events if '聯討' in e['title']), '14:00')
 
