@@ -212,6 +212,41 @@
       "file": "ladou/c30-70fd6ffb28dcb49a.json"
     },
     {
+      "id": "c31",
+      "label": "Chapter 31",
+      "title": "Solvents",
+      "pages": 47,
+      "file": "ladou/c31-2d3c7f64901515e9.json"
+    },
+    {
+      "id": "c32",
+      "label": "Chapter 32",
+      "title": "Gases & Other Airborne Toxicants",
+      "pages": 25,
+      "file": "ladou/c32-459f76441fd4546b.json"
+    },
+    {
+      "id": "c33",
+      "label": "Chapter 33",
+      "title": "Pesticides",
+      "pages": 76,
+      "file": "ladou/c33-1c5f1ec807e4e991.json"
+    },
+    {
+      "id": "c34",
+      "label": "Chapter 34",
+      "title": "The Changing Nature of Work",
+      "pages": 8,
+      "file": "ladou/c34-5bc74778d5b8b0fe.json"
+    },
+    {
+      "id": "c35",
+      "label": "Chapter 35",
+      "title": "Total Worker Health",
+      "pages": 8,
+      "file": "ladou/c35-712f12ba70a5f94e.json"
+    },
+    {
       "id": "appendix-a",
       "label": "Appendix A",
       "title": "Biostatistics & Epidemiology",

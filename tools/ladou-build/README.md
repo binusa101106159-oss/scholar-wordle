@@ -199,3 +199,42 @@ Firefox and WebKit at desktop/mobile widths: all 136 page targets, all 31 object
 popups, original image decoding, overflow, chapter word search and page jumps.
 The short original reaction image on p.30 is checked at its actual dimensions,
 without adding artificial empty space. `--url <site>` repeats on the deployment.
+
+
+## Chapters 31–35 (batch 07)
+
+`python tools/ladou-build/import_batch07.py <source-folder>` imports the reviewed
+47/25/76/8/8-page PDFs (164 pages). Preserve all 31 tables and 14 original image
+assets; Chapter 31 p.47 is an original blank page with a retained page target.
+Original PDFs, source caches, per-cell audit and screenshots stay private.
+
+- Build native cells from clipped source vector borders, including merged headers.
+  Never flatten a category label across nonempty hazard cells.
+- Join Table 31–1's Aliphatic/Hydrocarbons category and the F-113 name/CAS split;
+  retain notes through p.9. Table 31–4's synonym resumes in its p.29 cell.
+- Table 32–2 is a list laid out in two columns, not a table of paired attributes.
+- Tables 33–1, 33–13 and 35–1 resume their correct records across pages; all other
+  continuation rows, original blanks and source notes remain assigned by geometry.
+- Table 33–12 explicitly spans the parasympathetic/muscarinic and CNS/brain labels.
+  Table 35–1 preserves the source bullet items in semantic lists.
+- Source audit matches all 7,625 valid body lines, with no discarded fragments.
+  Every original body image is assigned exactly once and retains its source bytes.
+
+Table 33–4, PDF p.8, originally has four blank oral LD50 cells and a blank inhalation
+Category IV cell. Reconstruct these from 40 CFR 156.62 (2020), printed p.73:
+https://www.govinfo.gov/content/pkg/CFR-2020-title40-vol26/pdf/CFR-2020-title40-vol26-sec156-62.pdf
+Oral: ≤50 / >50–500 / >500–5000 / >5000 mg/kg; inhalation IV: >20 mg/L.
+Correct the original inhalation LD50 label to LC50. Count five cell repairs and one
+label correction. An expandable note distinguishes these additions from source
+PDF text and discloses the source's mixture of CFR and the July 2014 EPA Label
+Review Manual's differing inhalation, dermal and eye-effect thresholds:
+https://www.epa.gov/sites/default/files/2015-03/documents/chap-07-jul-2014.pdf
+Do not silently replace other nonempty historical book cells or claim exact 6e
+asset recovery. No other clinical wording or numeric values are corrected.
+
+`python tools/ladou-build/batch07-browser.py` exercises all 164 page targets and
+45 quick views in Chromium/Firefox/WebKit at 1440/390px. Chromium scrolls every
+table cell into view, including horizontal mobile overflow and continuation rows.
+Also check source image decode, full captions, chapter search and page jump inputs.
+`--url <site>` repeats against the deployment. These public reader tests block
+authentication and do not validate account login or private cloud data.

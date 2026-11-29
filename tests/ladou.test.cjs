@@ -33,7 +33,7 @@ test('the collapsible outline preserves source order and attaches each section t
  const epi=tree.find(h=>h.title==='II. EPIDEMIOLOGY');assert.ok(epi.children.some(h=>h.title==='SOURCES OF BIAS'));
 });
 test('the first five chapters retain their source pages, complete figures, tables and references',()=>{
- assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','appendix-a']);
+ assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','appendix-a']);
  const pages=[6,8,10,6,11],objects=[0,2,2,0,1];
  for(let i=0;i<5;i++){
   const data=JSON.parse(fs.readFileSync(path.join(root,index.chapters[i].file),'utf8'));
@@ -214,4 +214,54 @@ test('chapters 26–30 preserve all 136 pages, 19 native tables and 12 original 
  assert.equal(chemicals.objects.filter(o=>o.page===30).length,3);
  assert.match(object(30,'Reaction (p. 30)').html,/width="193" height="21"/);
  for(const [n,last]of [[26,'31374565'],[27,'31181003'],[28,'30160090'],[29,'31335706'],[30,'28490663']])assert.ok(get(n).pages.at(-1).html.includes(last));
+});
+
+
+test('chapters 31–35 preserve 164 pages, 31 tables, 14 original images and source-verified continuations',()=>{
+ const sizes=[47,25,76,8,8],tables=[4,3,22,1,1],figures=[13,0,0,0,1];
+ const get=n=>JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id===`c${n}`).file),'utf8'));
+ for(let i=0;i<5;i++){
+  const d=get(i+31),html=d.pages.map(p=>p.html).join('');
+  assert.deepEqual(d.pages.map(p=>p.number),Array.from({length:sizes[i]},(_,j)=>j+1));
+  assert.equal(d.objects.filter(o=>o.kind==='table').length,tables[i]);
+  assert.equal(d.objects.filter(o=>o.kind==='figure').length,figures[i]);
+  assert.doesNotMatch(html,/Downloaded|140\.112\.|Access Provided/);
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+  for(const o of d.objects){assert.ok(o.title,o.label);assert.ok(html.includes(`id="${o.id}"`));assert.ok(o.sourcePages.every(p=>p>=1&&p<=sizes[i]));}
+  for(const im of html.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,im[1])));
+ }
+ const object=(n,label)=>get(n).objects.find(o=>o.label===label);
+ const solvents=object(31,'Table 31–1');assert.deepEqual(solvents.sourcePages,[1,2,3,4,5,6,7,8,9]);
+ assert.equal((solvents.html.match(/<tr>/g)||[]).length,102);
+ assert.match(solvents.html,/Aliphatic Hydrocarbons<\/td>/);
+ assert.match(solvents.html,/trifluoroethane \(F-113\)<\/td><td>76-13-1<\/td>/);
+ assert.match(solvents.html,/value for all isomers/);
+ assert.equal((object(31,'Table 31–3').html.match(/<tr>/g)||[]).length,16);
+ assert.match(object(31,'Table 31–3').html,/answer “yes” or “no”/);
+ const petroleum=object(31,'Table 31–4');assert.deepEqual(petroleum.sourcePages,[27,28,29]);
+ assert.equal((petroleum.html.match(/<tr>/g)||[]).length,9);assert.match(petroleum.html,/140-flash naphtha/);
+ assert.match(petroleum.html,/Aliphatic <br>Alicyclic <br>Aromatic/);
+ assert.match(object(32,'Table 32–3').html,/rowspan="2">Substance/);
+ assert.match(object(32,'Table 32–3').html,/colspan="2">Exposure Limits/);
+ assert.deepEqual(object(33,'Table 33–2').sourcePages,[3,4,5,6]);
+ assert.equal((object(33,'Table 33–11').html.match(/<tr>/g)||[]).length,64);
+ const receptors=object(33,'Table 33–12').html;assert.match(receptors,/rowspan="6">Para-sympathetic/);assert.match(receptors,/rowspan="6">Muscarinic/);
+ assert.match(receptors,/rowspan="2">Central nervous/);assert.match(receptors,/rowspan="2">Brain/);
+ assert.match(object(33,'Table 33–13').html,/proliferation by irritation/);
+ assert.match(object(34,'Table 34–1').html,/<strong>Temporariness<\/strong><p>What is the duration/);
+ const twh=object(35,'Table 35–1');assert.deepEqual(twh.sourcePages,[3,4]);assert.equal((twh.html.match(/<tr>/g)||[]).length,10);
+ assert.match(twh.html,/<li>Work-life programs<\/li><\/ul> <ul><li>Paid time off/);
+ assert.match(twh.html,/Adapted from/);assert.deepEqual(object(35,'Figure 35–1').sourcePages,[2,3]);
+ assert.equal(get(31).pages[46].blank,true);
+ for(const [n,p,last]of [[31,46,'30958561'],[32,25,'30523210'],[33,76,'31486846'],[34,8,'29420331'],[35,8,'30682773']])assert.ok(get(n).pages[p-1].html.includes(last));
+});
+
+test('Table 33–4 explicitly discloses five reconstructed cells, corrected LC50 and differing primary-source categories',()=>{
+ const d=JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id==='c33').file),'utf8'));
+ const t=d.objects.find(o=>o.label==='Table 33–4').html;
+ assert.equal(d.repairs.count,6);assert.equal(d.repairs.filledCells,5);assert.equal(d.repairs.correctedLabels,1);
+ assert.match(t,/≤50 mg\/kg/);assert.match(t,/&gt;50–500 mg\/kg/);assert.match(t,/&gt;500–5000 mg\/kg/);assert.match(t,/&gt;5000 mg\/kg/);
+ assert.match(t,/Inhalation LC<sub>50<\/sub>/);assert.match(t,/&gt;20 mg\/L/);
+ assert.match(t,/CFR-2020-title40-vol26-sec156-62\.pdf/);assert.match(t,/chap-07-jul-2014\.pdf/);
+ assert.match(t,/原表混用/);assert.match(t,/21 days/);assert.match(t,/2000–20,000 mg\/kg/);
 });
