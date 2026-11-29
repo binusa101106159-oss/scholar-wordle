@@ -1,6 +1,7 @@
 """Reviewed LaDou 6e chapters 31–35: native text/tables, original complete artwork.
 
-No external content or source PDFs are published. Cache is private, SHA-checked.
+No source PDFs are published. Table 33–4 has explicitly cited CFR repairs.
+The source cache is private and SHA-checked.
 """
 from pathlib import Path
 from html.parser import HTMLParser
