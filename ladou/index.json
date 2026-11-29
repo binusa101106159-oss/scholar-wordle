@@ -282,6 +282,41 @@
       "file": "ladou/c40-7630d55c5eed7baa.json"
     },
     {
+      "id": "c41",
+      "label": "Chapter 41",
+      "title": "Disease Surveillance",
+      "pages": 14,
+      "file": "ladou/c41-660ae56004f8f7a7.json"
+    },
+    {
+      "id": "c42",
+      "label": "Chapter 42",
+      "title": "Surveillance & Screening in Occupational Health",
+      "pages": 10,
+      "file": "ladou/c42-3c8b7ea748bc03f2.json"
+    },
+    {
+      "id": "c43",
+      "label": "Chapter 43",
+      "title": "Biologic Monitoring",
+      "pages": 23,
+      "file": "ladou/c43-37ec64a3c0b06d62.json"
+    },
+    {
+      "id": "c44",
+      "label": "Chapter 44",
+      "title": "CBRNE Preparedness",
+      "pages": 26,
+      "file": "ladou/c44-4c12aa47e9f31529.json"
+    },
+    {
+      "id": "c45",
+      "label": "Chapter 45",
+      "title": "Responder Safety and Health",
+      "pages": 18,
+      "file": "ladou/c45-15bad2183fdb487b.json"
+    },
+    {
       "id": "appendix-a",
       "label": "Appendix A",
       "title": "Biostatistics & Epidemiology",

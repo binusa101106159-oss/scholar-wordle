@@ -33,7 +33,7 @@ test('the collapsible outline preserves source order and attaches each section t
  const epi=tree.find(h=>h.title==='II. EPIDEMIOLOGY');assert.ok(epi.children.some(h=>h.title==='SOURCES OF BIAS'));
 });
 test('the first five chapters retain their source pages, complete figures, tables and references',()=>{
- assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','appendix-a']);
+ assert.deepEqual(index.chapters.map(c=>c.id),['c01','c02','c03','c04','c05','c06','c07','c08','c09','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c39','c40','c41','c42','c43','c44','c45','appendix-a']);
  const pages=[6,8,10,6,11],objects=[0,2,2,0,1];
  for(let i=0;i<5;i++){
   const data=JSON.parse(fs.readFileSync(path.join(root,index.chapters[i].file),'utf8'));
@@ -314,4 +314,55 @@ test('cross-page hygiene figures retain captions and original artwork in one qui
  assert.equal(hygiene.objects.filter(o=>o.kind==='figure').length,10);
  const media=hygiene.objects.find(o=>o.kind==='table');assert.equal((media.html.match(/<tr>/g)||[]).length,5);
  assert.match(media.html,/gas-phase infrared spectrometry/);assert.match(media.html,/Higher-molecular-weight species such as cyclohexanone, endrin, formic acid, and naphthalene/);
+});
+
+
+test('chapters 41–45 retain 91 source pages, complete original artwork, footnotes and references',()=>{
+ const sizes=[14,10,23,26,18],tables=[1,4,5,11,2],figures=[3,0,2,0,6];
+ for(let i=0;i<5;i++){
+  const entry=index.chapters.find(c=>c.id===`c${i+41}`),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+  assert.equal(entry.pages,sizes[i]);assert.deepEqual(data.pages.map(p=>p.number),Array.from({length:sizes[i]},(_,j)=>j+1));
+  assert.equal(data.objects.filter(o=>o.kind==='table').length,tables[i]);assert.equal(data.objects.filter(o=>o.kind==='figure').length,figures[i]);assert.equal(data.repairs.count,0);
+  const html=data.pages.map(p=>p.html).join('');assert.match(html,/REFERENCES/);assert.doesNotMatch(html,/Downloaded|140\.112\.|Access Provided/);
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+  for(const image of html.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,image[1])));
+  for(const object of data.objects){assert.ok(object.title);assert.ok(html.includes(`id="${object.id}"`));assert.ok(object.sourcePages.every(p=>p>=1&&p<=sizes[i]));}
+  assert.match((i===2?data.pages[20]:data.pages.at(-1)).html,[/27930476/,/2019/,/Human-biomonitoring-facts/,/Occupational%20Health%20Manual/,/wtc-health-registry/][i]);
+ }
+ const entry=index.chapters.find(c=>c.id==='c43'),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+ for(const p of data.pages.slice(-2)){assert.equal(p.blank,true);assert.match(p.html,/原 PDF 此頁無正文/);}
+ assert.equal(data.outline[0].title,'INTRODUCTION');assert.equal(data.outline[0].page,1);
+});
+
+test('long biomonitoring tables join clipped units and notes while retaining original blank values',()=>{
+ const entry=index.chapters.find(c=>c.id==='c43'),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+ const effects=data.objects.find(o=>o.label==='Table 43–1');assert.match(effects.html,/hypertension, childhood neurodevelopmental effects/);assert.equal((effects.html.match(/<tr>/g)||[]).length,15);
+ const values=data.objects.find(o=>o.label==='Table 43–3');assert.equal((values.html.match(/<tr>/g)||[]).length,126);
+ assert.match(values.html,/Urine \(mcg\/g creatinine\)/);assert.match(values.html,/mercury-containing amalgams/);assert.match(values.html,/Multiple chemicals exist in this class; examples are presented/);
+ for(const marker of ['a','b','c','d','e','f','g'])assert.ok(values.html.includes(`<sup>${marker}</sup>`));
+ assert.match(values.html,/Blank cells indicate that no US occupational exposure guidance levels exist/);
+ assert.match(values.html,/<td>Blood \(mg\/dL\)<\/td><td>—<\/td><td><\/td><td>DS\?<\/td>/);
+ assert.deepEqual(values.sourcePages,[6,7,8,9,10,11,12,13,14]);
+ const programs=data.objects.find(o=>o.label==='Table 43–4');assert.equal((programs.html.match(/<tr>/g)||[]).length,9);assert.match(programs.html,/Committee helps prioritize biomonitoring activities/);assert.match(programs.html,/Only selected established programs are described here/);
+});
+
+test('screening tables preserve source blanks and reconnect the benzene continuation in its own cells',()=>{
+ const entry=index.chapters.find(c=>c.id==='c42'),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+ const table=data.objects.find(o=>o.label==='Table 42–2');assert.equal((table.html.match(/<tr>/g)||[]).length,21);
+ assert.match(table.html,/Preplacement exam requires special history/);assert.match(table.html,/and every 3 years if respiratory protection used 30 days\/y/);
+ assert.match(table.html,/Some standards specify emphasis on specific organ systems/);assert.deepEqual(table.sourcePages,[4,5,6]);
+ const duties=data.objects.find(o=>o.label==='Table 42–3');assert.equal((duties.html.match(/<p>/g)||[]).length,14);assert.match(duties.html,/followed up, reviewed, and documented/);
+});
+
+test('responder matrix preserves disaster columns, every x and source footnotes',()=>{
+ const entry=index.chapters.find(c=>c.id==='c45'),data=JSON.parse(fs.readFileSync(path.join(root,entry.file),'utf8'));
+ const table=data.objects.find(o=>o.label==='Table 45–1'),rows=[...table.html.matchAll(/<tr>(.*?)<\/tr>/gs)].map(m=>[...m[1].matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/gs)].map(c=>c[1].replace(/<[^>]*>/g,'')));
+ assert.deepEqual(rows[1],['Potential Hazarda,b','Hurricane','Earthquake','Wildfire','Infectious Disease Outbreak','Chemical Spill','Dirty Bomb']);
+ assert.deepEqual(rows.find(r=>r[0]==='Radiation exposures'),['Radiation exposures','','','','','','x']);
+ assert.deepEqual(rows.find(r=>r[0]==='Bloodborne pathogens'),['Bloodborne pathogens','','','','x','','x']);
+ assert.deepEqual(rows.find(r=>r[0]==='Long work hours'),['Long work hours','x','x','x','x','x','x']);
+ assert.equal(rows.length,24);assert.match(table.html,/not exhaustive/);assert.match(table.html,/Cold and heat stress/);
+ const phases=data.objects.find(o=>o.label==='Table 45–2');for(const phase of ['Predeployment Phase','Deployment Phase','Postdeployment Phase'])assert.match(phases.html,new RegExp(phase));assert.deepEqual(phases.sourcePages,[5,6]);
+ assert.ok(data.pages[11].html.includes('ld-native-box'));assert.match(data.pages[11].html,/Scenario: Identifying a trend/);
+ const triage=JSON.parse(fs.readFileSync(path.join(root,index.chapters.find(c=>c.id==='c44').file),'utf8')).objects.find(o=>o.label==='Table 44–3');assert.match(triage.html,/>MILD</);assert.match(triage.html,/>MODERATE</);assert.match(triage.html,/>SEVERE</);assert.doesNotMatch(triage.html,/>M I L D</);
 });

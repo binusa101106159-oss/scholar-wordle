@@ -264,3 +264,35 @@ all eighteen quick views in Chromium, Firefox and WebKit at 1440/390px. Verify
 image decoding, complete captions, table-cell scrolling, overflow, word search,
 page jumps and typing in the page field. `--url <site>` repeats on deployment.
 These public-reader checks block authentication and do not validate account login.
+
+
+## Chapters 41–45 (batch 09)
+
+`python tools/ladou-build/import_batch09.py <source-folder>` imports the completely
+reviewed 14/10/23/26/18-page PDFs (91 pages). All 4,058 valid body lines match;
+there are no discarded fragments or duplicate overlays and no clinical additions.
+Original PDFs, source caches, contact sheets and browser captures stay private.
+
+- Retain 23 native tables (18 numbered and five unnumbered) and eleven original
+  figures, including the full-height certificate, report and welcome-home letter.
+- Preserve Chapter 43 pp.22–23 as original blank source page targets; references
+  end on p.21. Chapter 43 uses a different source text scale, handled explicitly.
+- Join split captions and artwork for Figures 41–1/2/3 and 43–2. Figure 45–6 keeps
+  its source asterisk note. Every original image retains its original bytes.
+- Table 42–2 reconnects the benzene questionnaire and testing-frequency cells.
+- Table 43–1 reconnects the clipped arsenic comment. Table 43–3 retains 126 rows,
+  all original blank values, and footnotes a–g through p.14; reconnect the mercury
+  urine unit/comment and PCB category comment. Table 43–4 reconnects its WA
+  continuation and keeps its p.19 note. Its columns reflow at equal readable widths.
+- Keep Table 45–1's merged disaster header, all 22 hazard rows, original x positions
+  and notes a–c. Table 45–2 retains all three phases and their source bullet lists.
+- Retain numbered and unnumbered chemical/biological tables, superscripts and dose
+  units. Reflow vertical MILD/MODERATE/SEVERE labels as normal words; keep clinical
+  findings and action statements as separate readable paragraphs.
+- Preserve source diagnosis and case-example boxes as native, searchable text.
+
+`python tools/ladou-build/batch09-browser.py` tests all 91 page targets and all 34
+quick views in Chromium, Firefox and WebKit at 1440/390px, including full table-cell
+scroll coverage, the bottom of every image, image decode, overflow, word search,
+page jumping and preservation of page-number input while scrolling. `--url <site>`
+repeats on deployment. Authentication is blocked in these public-reader checks.
