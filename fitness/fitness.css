@@ -1,4 +1,4 @@
-/* Fitness for Work: lossless original pages and a separate reflow view. */
+/* Fitness for Work: semantic text/tables/boxes; only genuine artwork is raster. */
 #fitness-panel{--fw-top:110px;--fw-font:18px;--fw-line:1.85;--fw-measure:900px;max-width:none;width:100%;margin:0;padding:0;color:#e5e7eb;color-scheme:dark}
 #fitness-panel[hidden]{display:none!important}
 #fitness-panel *{box-sizing:border-box}
@@ -34,17 +34,21 @@
 .fw-figure-panels{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:12px}.fw-figure-panels img{display:block;max-width:100%;height:auto;object-fit:contain;background:white;border-radius:3px}.fw-table-notes{font-size:.85em;line-height:1.6;margin-top:12px;color:#b8c8da}.fw-wide-table{min-width:760px}.fw-exam-table{table-layout:fixed;min-width:550px}.fw-exam-table th{width:44%;font-weight:500}.fw-exam-table th img{display:block;width:auto;max-width:100%;height:auto;background:white;margin-top:10px}.fw-native-box .fw-list-block{padding-left:1.3em}
 @media print{.fw-side,.fw-rail,.fw-bar,.fw-status,.fw-page-number,.fw-object>button{display:none!important}.fw-layout{display:block;height:auto}.fw-scroll{overflow:visible}.fw-document{max-width:none;color:black;font-size:11pt}.fw-object,.fw-table td,.fw-table th{background:white;color:black}.fw-source-note{color:black}}
 
-/* Original pages retain every label, table cell and footnote. Text view reflows. */
-.fw-facsimile{position:relative;container-type:inline-size;width:100%;background:white;color:#111;isolation:isolate}
-.fw-facsimile>img{display:block;width:100%;height:auto}.fw-text-layer{position:absolute;inset:0;overflow:hidden;color:transparent;line-height:1;font-family:Georgia,serif}
-.fw-text-layer>span{position:absolute;white-space:pre;line-height:1.15;letter-spacing:normal;word-spacing:normal;overflow:visible;color:transparent;cursor:text}
-.fw-text-layer>span::selection{color:transparent;background:#448dff66}
-.fw-document[data-view="original"] .fw-reflow,.fw-document[data-view="text"] .fw-facsimile{display:none}
-.fw-reflow{white-space:normal;line-height:var(--fw-line)}.fw-reflow>.fw-source-line{white-space:pre-wrap;overflow-wrap:anywhere}
-.fw-reflow h2.fw-source-line,.fw-reflow h3.fw-source-line{display:block}
-.fw-page-objects{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fw-page-objects:empty{display:none}
-.fw-original-object{margin-bottom:18px}.fw-original-object>p{font:13px/1.5 system-ui;color:#a9bdd3}
-.fw-dialog-body .fw-original-object>img{max-width:none;width:calc(100% * var(--fw-zoom,1));height:auto;margin:0}
+.fw-native-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.fw-native-columns p{margin-bottom:.65em}.fw-native-columns h1{grid-column:1/-1}
+.fw-glossary{display:grid;grid-template-columns:minmax(70px,.3fr) minmax(0,1fr);gap:8px 18px;margin:12px 0}.fw-glossary dt{font-weight:600}.fw-glossary dd{margin:0}
+.fw-native-list{list-style:none;margin:0 0 .9em;padding:0 0 0 1.25em}.fw-native-list li{padding-left:.2em;margin:0 0 .35em}
+.fw-object-notes{font-size:.85em;line-height:1.6;margin-top:12px;color:#b8c8da}.fw-object-notes p{margin-bottom:.5em}.fw-table th p,.fw-table td p{margin:0 0 .45em}.fw-table th p:last-child,.fw-table td p:last-child{margin-bottom:0}
+.fw-object .fw-native-box{border:0;padding:0;background:transparent;font-size:1em}.fw-object figcaption{font-weight:600}.fw-object sup,.fw-page sup{font-size:.72em;vertical-align:super}.fw-page sub{font-size:.72em;vertical-align:sub}
+.fw-artwork,.fw-cover{display:block;max-width:100%;height:auto;background:white;margin:12px auto}.fw-cover{max-height:70dvh;width:auto}.fw-figure-text{font:14px/1.6 system-ui;margin:10px 0}.fw-figure-text summary{cursor:pointer;color:#a9bdd5}.fw-figure-text p{margin-bottom:.5em}
+.fw-dialog-body .fw-artwork{max-width:none;width:calc(100% * var(--fw-zoom,1));height:auto}.fw-dialog-body .fw-native-box{padding:0;border:0;background:transparent}.fw-dialog-body .fw-table-wrap{max-width:100%;overflow:auto}
+.fw-dialog-body p{margin:0 0 .7em}.fw-popup-part+.fw-popup-part{margin-top:24px;border-top:1px solid #ffffff22;padding-top:18px}.fw-popup-page{font:12px/1.5 system-ui;color:#8da0b7}
 .fw-zoom-label{display:flex;align-items:center;gap:6px;font:12px/1.4 system-ui}.fw-dialog-head{flex-wrap:wrap}.fw-dialog-head h2{min-width:140px}.fw-dialog-head select{color:inherit;background:#293d53;border:1px solid #829bb355;border-radius:6px;padding:7px}
-.fw-side-head h2{font-size:15px}.fw-kind-tabs{flex-wrap:wrap}.fw-reflow{min-height:1em}
-@media(max-width:600px){.fw-dialog-head h2{flex-basis:100%}.fw-dialog-head button{padding:7px 9px}.fw-zoom-label{margin-right:auto}.fw-bar .fw-word-search{min-width:220px}.fw-rail-head h2{font-size:15px}}
+.fw-heading-anchor{scroll-margin-top:12px}.fw-side-head h2{font-size:15px}.fw-kind-tabs{flex-wrap:wrap}.fw-document strong{font-weight:600}
+@media(max-width:700px){.fw-native-columns{grid-template-columns:1fr;gap:12px}.fw-glossary{gap:7px 12px}.fw-object{padding:12px}.fw-dialog-head h2{flex-basis:100%}.fw-zoom-label{margin-right:auto}}
+
+.fw-equation{display:block;width:auto;max-width:100%;height:auto;overflow-x:auto;background:transparent;padding:12px 0;color:inherit;margin:16px 0}.fw-equation math{font-size:1em;max-width:none;width:max-content;margin:0 auto}.fw-equation mfrac{padding:0 .25em}
+.fw-publisher-mark{display:block;width:auto;max-width:180px;height:auto;background:white;margin:18px 0}
+
+#fitness-panel .fw-table{font-size:clamp(15px,calc(var(--fw-font)*.9),22px)}
+#fitness-panel .fw-table th,#fitness-panel .fw-table td,#fitness-panel .fw-table p{font-size:inherit}
+#fitness-panel .fw-box .fw-table-wrap~p{font-size:.8em;line-height:1.6}

@@ -8,8 +8,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--engines',default='chromium');ap.add_argument('--widths',default='1440,390');ap.add_argument('--chapters');ap.add_argument('--sample-objects',action='store_true');ap.add_argument('--url');args=ap.parse_args()
-    out=ROOT/'.local/fitness/browser';out.mkdir(parents=True,exist_ok=True)
-    manifest=json.loads((ROOT/'fitness/index.json').read_text('utf8'));reports=[]
+    out=ROOT/'.local/fitness-native/browser';out.mkdir(parents=True,exist_ok=True)
+    manifest=json.loads((ROOT/'fitness/index.json').read_text('utf8'));reports=[];audit=json.loads((ROOT/'.local/fitness-native/native-audit.json').read_text('utf8'))
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start()
     base=(args.url or f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/'
     try:
@@ -31,11 +31,20 @@ def main():
                         page.locator(f'#{ident}-page-{entry["sourceStart"]}').wait_for(state='attached')
                         assert page.locator('.fw-page').count()==entry['pages']
                         if width<1200 and page.locator('#fw-side').is_visible():page.locator('#fw-close-left').click()
-                        if page.locator('#fw-document').get_attribute('data-view')!='original':page.locator('#fw-view').click()
-                        page.locator('.fw-facsimile img').evaluate_all('ns=>ns.forEach(im=>im.loading="eager")')
-                        page.wait_for_function('[...document.querySelectorAll(".fw-facsimile img")].every(im=>im.complete&&im.naturalWidth>0)')
-                        assert page.locator('#fw-document').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(ident,width,'original overflow')
-                        assert page.locator('.fw-text-layer [data-source-line]').count()==sum(x['sourceLineCount']for x in data['pages'])
+                        assert page.locator('.fw-facsimile,.fw-text-layer').count()==0
+                        page.locator('#fw-document img').evaluate_all('ns=>ns.forEach(im=>im.loading="eager")')
+                        page.wait_for_function('[...document.querySelectorAll("#fw-document img")].every(im=>im.complete&&im.naturalWidth>0)')
+                        assert page.locator('#fw-document').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(ident,width,'native overflow')
+                        # Expand the browser's actual HTML rowspan/colspan matrix
+                        # and compare every source line with its PDF-derived cell.
+                        for obj in audit['objects']:
+                            if not entry['sourceStart']<=obj['page']<=entry['sourceEnd']:continue
+                            stats=obj['stats'];mapping=stats.get('cellMap')or stats.get('nestedTable',{}).get('cellMap')
+                            if not mapping:continue
+                            table=page.locator('#'+obj['id']+'-p'+str(obj['page'])+' table').first
+                            actual=table.evaluate("""table=>{const grid=[],map={};for(const [r,row]of [...table.rows].entries()){grid[r]||=[];let c=0;for(const cell of row.cells){while(grid[r][c])c++;for(let rr=r;rr<r+cell.rowSpan;rr++){grid[rr]||=[];for(let cc=c;cc<c+cell.colSpan;cc++){if(grid[rr][cc])throw Error('overlapping cells');grid[rr][cc]=true;}}for(const source of cell.querySelectorAll('[data-source-line]'))map[source.dataset.sourceLine]=[r,c,cell.rowSpan,cell.colSpan];c+=cell.colSpan;}}return {map,widths:grid.map(row=>row.length),complete:grid.every(row=>row.every(Boolean))};}""")
+                            assert actual['map']==mapping,(ident,obj['label'],obj['page'],'cell association mismatch')
+                            cols=(stats.get('nestedTable')or stats)['columns'];assert actual['complete'] and all(x==cols for x in actual['widths']),(obj['label'],actual['widths'],cols)
                         for kind in ['table','figure','box']:
                             objects=[o for o in data['objects']if o['kind']==kind]
                             if not objects:continue
@@ -46,20 +55,26 @@ def main():
                                 page.locator(f'#fw-object-list [data-fw-object="{obj["id"]}"]').click()
                                 page.wait_for_function('document.querySelector("#fw-dialog").open')
                                 page.wait_for_function('[...document.querySelectorAll("#fw-dialog-body img")].every(im=>im.complete&&im.naturalWidth>0)')
-                                assert page.locator('#fw-dialog-body img').count()==len(obj['sourcePages'])
+                                if kind=='table':
+                                    assert page.locator('#fw-dialog-body table').count()==len(obj['sourcePages']);assert page.locator('#fw-dialog-body img').count()==0
+                                elif kind=='box':assert page.locator('#fw-dialog-body img').count()==0
+                                else:assert page.locator('#fw-dialog-body .fw-artwork').count()==1
                                 assert obj['title'] in page.locator('#fw-dialog').inner_text()
                                 assert page.locator('#fw-dialog').evaluate('e=>{let r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1}')
+                                if kind=='table':
+                                    assert page.locator('#fw-dialog-body table').evaluate_all('tables=>tables.every(t=>{const cell=t.rows[t.rows.length-1].cells[t.rows[t.rows.length-1].cells.length-1];if(!cell)return true;cell.scrollIntoView({block:"nearest",inline:"nearest"});const r=cell.getBoundingClientRect(),b=document.querySelector("#fw-dialog-body").getBoundingClientRect();return r.bottom>b.top&&r.top<b.bottom;})')
                                 if obj==objects[0]:
-                                    page.locator('#fw-dialog-zoom').select_option('2')
-                                    assert page.locator('#fw-dialog-body').evaluate('e=>e.scrollWidth>e.clientWidth')
-                                    page.locator('#fw-dialog-zoom').select_option('1')
+                                    if kind=='figure':
+                                        page.locator('#fw-dialog-zoom').select_option('2')
+                                        assert page.locator('#fw-dialog-body').evaluate('e=>e.scrollWidth>e.clientWidth')
+                                        page.locator('#fw-dialog-zoom').select_option('1')
                                     page.screenshot(path=str(out/f'{engine}-{width}-{obj["id"]}.png'))
                                 page.locator('#fw-dialog-body').evaluate('e=>{e.scrollTop=e.scrollHeight;e.scrollLeft=e.scrollWidth}')
                                 page.locator('#fw-dialog-close').click();page.wait_for_function('!document.querySelector("#fw-dialog").open')
                         if width<1200 and page.locator('#fw-rail').is_visible():page.locator('#fw-close-right').click()
-                        page.locator('#fw-view').click();assert page.locator('#fw-document').get_attribute('data-view')=='text'
-                        assert page.locator('.fw-reflow [data-source-line]').count()==sum(x['sourceLineCount']for x in data['pages'])
-                        assert page.locator('#fw-document').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(ident,width,'text overflow')
+                        assert page.locator('#fw-view').count()==0
+                        assert page.locator('#fw-document').evaluate('e=>[...e.querySelectorAll("[data-source-line]")].every(n=>getComputedStyle(n).position!=="absolute")')
+                        assert page.locator('#fw-document').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(ident,width,'native text overflow')
                         for source_page in data['pages']:
                             node=page.locator('#'+source_page['id']);node.scroll_into_view_if_needed()
                             assert node.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(ident,source_page['number'],'page overflow')
@@ -75,7 +90,7 @@ def main():
                         assert page.locator('#fw-page-number').input_value()==str(entry['sourceEnd'])
                         page.locator('#fw-page-form button').click();page.wait_for_timeout(100)
                         assert page.locator(f'#{ident}-page-{entry["sourceEnd"]}').is_visible()
-                        page.screenshot(path=str(out/f'{engine}-{width}-{ident}-text.png'))
+                        page.screenshot(path=str(out/f'{engine}-{width}-{ident}-native.png'))
                         reports.append({'engine':engine,'width':width,'chapter':ident,'pages':entry['pages'],'objects':len(data['objects'])})
                     # Exercise the actual top-level dropdown and reader isolation.
                     page.locator('#game-tab-study').click();page.locator('[data-study-menu="ladou"]').click()
