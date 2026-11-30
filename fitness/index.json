@@ -1,0 +1,363 @@
+{
+  "title": "Fitness for Work: The Medical Aspects",
+  "edition": "Sixth edition",
+  "editors": "John Hobson and Julia Smedley",
+  "totalPages": 883,
+  "sourceSha256": "20750c0a2a41c0dbbbfb041b81316d2a9c22727da32b362ce1a1e3c5ee0a8d56",
+  "chapters": [
+    {
+      "id": "front",
+      "label": "前置頁",
+      "title": "Front matter",
+      "pages": 19,
+      "file": "fitness/front.json",
+      "sourceStart": 1,
+      "sourceEnd": 19
+    },
+    {
+      "id": "c01",
+      "label": "Chapter 1",
+      "title": "A general framework for assessing fitness for work",
+      "pages": 24,
+      "file": "fitness/c01.json",
+      "sourceStart": 20,
+      "sourceEnd": 43
+    },
+    {
+      "id": "c02",
+      "label": "Chapter 2",
+      "title": "Legal aspects of fitness for work",
+      "pages": 25,
+      "file": "fitness/c02.json",
+      "sourceStart": 44,
+      "sourceEnd": 68
+    },
+    {
+      "id": "c03",
+      "label": "Chapter 3",
+      "title": "The Equality Act 2010",
+      "pages": 35,
+      "file": "fitness/c03.json",
+      "sourceStart": 69,
+      "sourceEnd": 103
+    },
+    {
+      "id": "c04",
+      "label": "Chapter 4",
+      "title": "Ethics in occupational health",
+      "pages": 18,
+      "file": "fitness/c04.json",
+      "sourceStart": 104,
+      "sourceEnd": 121
+    },
+    {
+      "id": "c05",
+      "label": "Chapter 5",
+      "title": "Health promotion in the workplace",
+      "pages": 18,
+      "file": "fitness/c05.json",
+      "sourceStart": 122,
+      "sourceEnd": 139
+    },
+    {
+      "id": "c06",
+      "label": "Chapter 6",
+      "title": "Health screening in occupational health",
+      "pages": 14,
+      "file": "fitness/c06.json",
+      "sourceStart": 140,
+      "sourceEnd": 153
+    },
+    {
+      "id": "c07",
+      "label": "Chapter 7",
+      "title": "The older worker",
+      "pages": 27,
+      "file": "fitness/c07.json",
+      "sourceStart": 154,
+      "sourceEnd": 180
+    },
+    {
+      "id": "c08",
+      "label": "Chapter 8",
+      "title": "Women’s health and other gender issues at work",
+      "pages": 22,
+      "file": "fitness/c08.json",
+      "sourceStart": 181,
+      "sourceEnd": 202
+    },
+    {
+      "id": "c09",
+      "label": "Chapter 9",
+      "title": "Sickness absence",
+      "pages": 23,
+      "file": "fitness/c09.json",
+      "sourceStart": 203,
+      "sourceEnd": 225
+    },
+    {
+      "id": "c10",
+      "label": "Chapter 10",
+      "title": "Rehabilitation and return to work",
+      "pages": 22,
+      "file": "fitness/c10.json",
+      "sourceStart": 226,
+      "sourceEnd": 247
+    },
+    {
+      "id": "c11",
+      "label": "Chapter 11",
+      "title": "Fitness for work after surgery or critical illness",
+      "pages": 33,
+      "file": "fitness/c11.json",
+      "sourceStart": 248,
+      "sourceEnd": 280
+    },
+    {
+      "id": "c12",
+      "label": "Chapter 12",
+      "title": "Ill health retirement",
+      "pages": 13,
+      "file": "fitness/c12.json",
+      "sourceStart": 281,
+      "sourceEnd": 293
+    },
+    {
+      "id": "c13",
+      "label": "Chapter 13",
+      "title": "Medication and employment",
+      "pages": 22,
+      "file": "fitness/c13.json",
+      "sourceStart": 294,
+      "sourceEnd": 315
+    },
+    {
+      "id": "c14",
+      "label": "Chapter 14",
+      "title": "Drugs and alcohol in the workplace",
+      "pages": 22,
+      "file": "fitness/c14.json",
+      "sourceStart": 316,
+      "sourceEnd": 337
+    },
+    {
+      "id": "c15",
+      "label": "Chapter 15",
+      "title": "Transport",
+      "pages": 21,
+      "file": "fitness/c15.json",
+      "sourceStart": 338,
+      "sourceEnd": 358
+    },
+    {
+      "id": "c16",
+      "label": "Chapter 16",
+      "title": "Seafaring, offshore energy, and diving",
+      "pages": 28,
+      "file": "fitness/c16.json",
+      "sourceStart": 359,
+      "sourceEnd": 386
+    },
+    {
+      "id": "c17",
+      "label": "Chapter 17",
+      "title": "International travel",
+      "pages": 13,
+      "file": "fitness/c17.json",
+      "sourceStart": 387,
+      "sourceEnd": 399
+    },
+    {
+      "id": "c18",
+      "label": "Chapter 18",
+      "title": "Health effects of vibration",
+      "pages": 17,
+      "file": "fitness/c18.json",
+      "sourceStart": 400,
+      "sourceEnd": 416
+    },
+    {
+      "id": "c19",
+      "label": "Chapter 19",
+      "title": "Mental health and psychiatric disorders",
+      "pages": 26,
+      "file": "fitness/c19.json",
+      "sourceStart": 417,
+      "sourceEnd": 442
+    },
+    {
+      "id": "c20",
+      "label": "Chapter 20",
+      "title": "Musculoskeletal conditions, part 1: rheumatological disorders",
+      "pages": 15,
+      "file": "fitness/c20.json",
+      "sourceStart": 443,
+      "sourceEnd": 457
+    },
+    {
+      "id": "c21",
+      "label": "Chapter 21",
+      "title": "Musculoskeletal conditions, part 2: spinal disorders",
+      "pages": 29,
+      "file": "fitness/c21.json",
+      "sourceStart": 458,
+      "sourceEnd": 486
+    },
+    {
+      "id": "c22",
+      "label": "Chapter 22",
+      "title": "Musculoskeletal conditions, part 3: disorders of upper and lower limbs",
+      "pages": 38,
+      "file": "fitness/c22.json",
+      "sourceStart": 487,
+      "sourceEnd": 524
+    },
+    {
+      "id": "c23",
+      "label": "Chapter 23",
+      "title": "Neurological disorders",
+      "pages": 34,
+      "file": "fitness/c23.json",
+      "sourceStart": 525,
+      "sourceEnd": 558
+    },
+    {
+      "id": "c24",
+      "label": "Chapter 24",
+      "title": "Epilepsy",
+      "pages": 22,
+      "file": "fitness/c24.json",
+      "sourceStart": 559,
+      "sourceEnd": 580
+    },
+    {
+      "id": "c25",
+      "label": "Chapter 25",
+      "title": "Diabetes mellitus and other endocrine disorders",
+      "pages": 25,
+      "file": "fitness/c25.json",
+      "sourceStart": 581,
+      "sourceEnd": 605
+    },
+    {
+      "id": "c26",
+      "label": "Chapter 26",
+      "title": "Cardiovascular diseases",
+      "pages": 29,
+      "file": "fitness/c26.json",
+      "sourceStart": 606,
+      "sourceEnd": 634
+    },
+    {
+      "id": "c27",
+      "label": "Chapter 27",
+      "title": "Respiratory disorders",
+      "pages": 31,
+      "file": "fitness/c27.json",
+      "sourceStart": 635,
+      "sourceEnd": 665
+    },
+    {
+      "id": "c28",
+      "label": "Chapter 28",
+      "title": "Dermatological disorders",
+      "pages": 13,
+      "file": "fitness/c28.json",
+      "sourceStart": 666,
+      "sourceEnd": 678
+    },
+    {
+      "id": "c29",
+      "label": "Chapter 29",
+      "title": "Cancer survivorship and work",
+      "pages": 22,
+      "file": "fitness/c29.json",
+      "sourceStart": 679,
+      "sourceEnd": 700
+    },
+    {
+      "id": "c30",
+      "label": "Chapter 30",
+      "title": "Vision and eye disorders",
+      "pages": 28,
+      "file": "fitness/c30.json",
+      "sourceStart": 701,
+      "sourceEnd": 728
+    },
+    {
+      "id": "c31",
+      "label": "Chapter 31",
+      "title": "Hearing and vestibular disorders",
+      "pages": 16,
+      "file": "fitness/c31.json",
+      "sourceStart": 729,
+      "sourceEnd": 744
+    },
+    {
+      "id": "c32",
+      "label": "Chapter 32",
+      "title": "Hidden impairments",
+      "pages": 20,
+      "file": "fitness/c32.json",
+      "sourceStart": 745,
+      "sourceEnd": 764
+    },
+    {
+      "id": "c33",
+      "label": "Chapter 33",
+      "title": "Gastrointestinal and liver disorders",
+      "pages": 21,
+      "file": "fitness/c33.json",
+      "sourceStart": 765,
+      "sourceEnd": 785
+    },
+    {
+      "id": "c34",
+      "label": "Chapter 34",
+      "title": "Blood- borne viruses",
+      "pages": 35,
+      "file": "fitness/c34.json",
+      "sourceStart": 786,
+      "sourceEnd": 820
+    },
+    {
+      "id": "c35",
+      "label": "Chapter 35",
+      "title": "Haematological disorders",
+      "pages": 22,
+      "file": "fitness/c35.json",
+      "sourceStart": 821,
+      "sourceEnd": 842
+    },
+    {
+      "id": "c36",
+      "label": "Chapter 36",
+      "title": "Renal and urological disease",
+      "pages": 19,
+      "file": "fitness/c36.json",
+      "sourceStart": 843,
+      "sourceEnd": 861
+    },
+    {
+      "id": "back",
+      "label": "索引",
+      "title": "Index",
+      "pages": 22,
+      "file": "fitness/back.json",
+      "sourceStart": 862,
+      "sourceEnd": 883
+    }
+  ],
+  "objects": {
+    "table": 96,
+    "box": 131,
+    "figure": 26
+  },
+  "sourceBookmarkCorrections": [
+    {
+      "chapter": 32,
+      "pdfBookmarkPage": 51,
+      "actualPdfPage": 745
+    }
+  ]
+}
