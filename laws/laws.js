@@ -1097,6 +1097,8 @@
   }
   let cloudStyle=JSON.stringify(style());
   window.ScholarSync.subscribe(key=>{if(!state.current)return;if(key===READ_STORE||key===STORE){const next=JSON.stringify(style());if(next!==cloudStyle){cloudStyle=next;applyStyle();}}if(key===HL_STORE)paintMarks();});
-  window.ScholarLaws = { show };
+  /* Site search: open a law (and article) after the reader has booted. */
+  async function go(target){await show();if(!state.byId.has(target.law))return false;window.ScholarLawSearch?.close();if(state.checkedView)setCheckedView(false);await openLaw(target.law,{art:target.art,flash:true});const el=target.art&&by('lx-a-'+target.law+'-'+target.art);if(el){await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.ScholarReaderScroll.to(by('lx-scroll'),el,6,true);}return true;}
+  window.ScholarLaws = { show, go };
 })();
 

@@ -122,5 +122,5 @@
     by('fw-scroll').addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(remember,300);},{passive:true});window.addEventListener('pagehide',remember);
     new ResizeObserver(measure).observe(by('study-nav'));window.addEventListener('resize',measure,{passive:true});
   }
-  window.ScholarFitness={async show(){if(!boot)boot=(async()=>{bootReader();const r=await fetch('fitness/index.json?format=native-html-v2');if(!r.ok)throw Error('manifest unavailable');manifest=await r.json();await loadChapter(saved.chapter||'c01');})().catch(()=>{boot=null;by('fitness-panel').textContent='載入失敗，請切換分頁後重試。';});await boot;measure();}};
+  window.ScholarFitness={async go(target){await this.show();if(!manifest||!manifest.chapters.some(c=>c.id===target.chapter))return false;if(current!==target.chapter)await loadChapter(target.chapter,false);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(target.anchor)jump(target.anchor);if(target.object)openObject(target.object);return true;},async show(){if(!boot)boot=(async()=>{bootReader();const r=await fetch('fitness/index.json?format=native-html-v2');if(!r.ok)throw Error('manifest unavailable');manifest=await r.json();await loadChapter(saved.chapter||'c01');})().catch(()=>{boot=null;by('fitness-panel').textContent='載入失敗，請切換分頁後重試。';});await boot;measure();}};
 })();

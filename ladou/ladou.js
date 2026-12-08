@@ -111,5 +111,5 @@
     by('ld-scroll').addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(remember,300);},{passive:true});window.addEventListener('pagehide',remember);
     new ResizeObserver(measure).observe(by('study-nav'));window.addEventListener('resize',measure,{passive:true});
   }
-  window.ScholarLadou={async show(){if(!boot)boot=(async()=>{bootReader();const r=await fetch('ladou/index.json');if(!r.ok)throw Error('manifest unavailable');manifest=await r.json();await loadChapter(saved.chapter||manifest.chapters[0].id);})().catch(()=>{boot=null;by('ladou-panel').textContent='載入失敗，請切換分頁後重試。';});await boot;measure();}};
+  window.ScholarLadou={async go(target){await this.show();if(!manifest||!manifest.chapters.some(c=>c.id===target.chapter))return false;if(current!==target.chapter)await loadChapter(target.chapter,false);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(target.anchor)jump(target.anchor);if(target.object)openObject(target.object);return true;},async show(){if(!boot)boot=(async()=>{bootReader();const r=await fetch('ladou/index.json');if(!r.ok)throw Error('manifest unavailable');manifest=await r.json();await loadChapter(saved.chapter||manifest.chapters[0].id);})().catch(()=>{boot=null;by('ladou-panel').textContent='載入失敗，請切換分頁後重試。';});await boot;measure();}};
 })();

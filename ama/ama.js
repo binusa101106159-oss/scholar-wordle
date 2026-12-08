@@ -1069,6 +1069,7 @@
     if(key===STORE){saved=JSON.parse(window.ScholarStorage.getItem(STORE)||'{}');saved.positions||={};saved.anchors||={};const next=JSON.stringify([saved.fontSize,saved.readingFont]);if(catalogue&&next!==cloudFont){cloudFont=next;fontSize();readingFont();}}
     if(key===MARKS){highlights=JSON.parse(window.ScholarStorage.getItem(MARKS)||'{}');if(current)restoreMarks();}
   });
-  window.ScholarAMA={show,markKeyFactors};
+  async function go(target){await show();if(!catalogue||!catalogue.chapters.some(c=>c.id===target.chapter))return false;if(current!==target.chapter)await selectChapter(target.chapter,target.anchor?{anchor:target.anchor}:{});else if(target.anchor)scrollToId(target.anchor);if(target.object)await openObject(target.object,target.chapter);return true;}
+  window.ScholarAMA={show,go,markKeyFactors};
 })();
 

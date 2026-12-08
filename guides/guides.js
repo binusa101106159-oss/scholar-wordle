@@ -1122,5 +1122,5 @@
   }
   let cloudStyle=JSON.stringify(style());
   window.ScholarSync.subscribe(key=>{if(!state.current)return;if(key===READ_STORE||key===STORE){const next=JSON.stringify(style());if(next!==cloudStyle){cloudStyle=next;applyStyle();}}if(key===HL_STORE)paintMarks();});
-  window.ScholarGuides = { show };
+  window.ScholarGuides = { go: async target => { await show(); if (!state.byId.has(target.id)) return false; await openGuide(target.id, { block: target.block, flash: target.block != null }); let el = target.block != null && by('gx-b-' + target.id + '-' + target.block); if (el) { if (el.tagName === 'IMG') el = el.parentElement; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); window.ScholarReaderScroll.to(by('gx-scroll'), el, 10, true); } return true; }, show };
 })();
