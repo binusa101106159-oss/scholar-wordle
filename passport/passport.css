@@ -1,0 +1,31 @@
+/* 職專 › 學習護照 */
+.pp-app{display:block;padding:16px 16px 48px;color:#edf3fb;font:400 14px/1.6 'Roboto','Noto Sans TC',system-ui,sans-serif;text-align:left}
+.pp-wrap{max-width:1100px;margin:0 auto}
+.pp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 6px}.pp-head p{margin:0;color:#bca77f;font-size:11px;letter-spacing:.12em}.pp-head h1{margin:2px 0 0;font-size:28px;font-weight:500}
+.pp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pp-app button{border:1px solid #cfddf745;border-radius:10px;background:#253349;color:#e6eefb;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}.pp-app button:hover{background:#30435d}.pp-app button:disabled{opacity:.45;cursor:default}
+.pp-app :is(button,input,summary):focus-visible{outline:2px solid #a9ccfa;outline-offset:2px}
+.pp-privacy{margin:0 0 14px;color:#9fb0c5;font-size:12px}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pp-app .pp-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px;min-height:118px;border-radius:18px;border:1px solid #d8eaff2b;background:linear-gradient(145deg,#c1ddff0a,transparent 60%),#101925;text-align:left}
+.pp-app .pp-card:hover{background:linear-gradient(145deg,#c1ddff14,transparent 60%),#121d2b}
+.pp-app .pp-card.pp-open{border-color:#9cc3f5aa;box-shadow:0 0 0 1px #9cc3f555 inset}
+.pp-card.pp-paused{opacity:.6}
+.pp-name{font-size:14px;color:#dbe6f4;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pp-name em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:#ffffff1a;color:#c9d6e6}.pp-name em.pp-ok{background:#4ade8033;color:#bbf7d0}
+.pp-count{font-size:13px;color:#a9b8cb}.pp-count strong{font-size:28px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums;margin-right:2px}
+.pp-bar{height:6px;border-radius:999px;background:#ffffff14;overflow:hidden}.pp-bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7fb0f0,#a78bfa)}.pp-done .pp-bar span{background:#4ade80}
+.pp-meta{font-size:12px;color:#9fb0c5;min-height:1.2em}
+.pp-detail{margin-top:18px;padding:16px;border:1px solid #d8eaff2b;border-radius:18px;background:#0e1621}
+.pp-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-detail h2{margin:0;font-size:18px;font-weight:500}
+.pp-add,.pp-settings{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:12px 0}
+.pp-add label,.pp-settings label{display:flex;flex-direction:column;gap:3px;width:140px;font-size:11px;color:#b7c5d7}.pp-add .pp-wide,.pp-settings .pp-wide{width:min(260px,100%)}
+.pp-app input:not([type=checkbox]){box-sizing:border-box;width:100%;height:36px;border:1px solid #ccdfff35;border-radius:8px;background:#182435;color:#f0f5fc;font:inherit;font-size:15px;padding:5px 8px;color-scheme:dark}
+.pp-app label.pp-check,.pp-flag{display:flex;flex-direction:row;align-items:center;gap:6px;width:auto;height:36px;font-size:13px;color:#c9d6e6}.pp-app input[type=checkbox]{width:18px;height:18px;accent-color:#7fb0f0}
+.pp-settings{padding:12px;border:1px dashed #d8eaff33;border-radius:14px}.pp-row{display:flex;gap:8px;flex-wrap:wrap;width:100%}.pp-app button.pp-danger{background:#5b2330;border-color:#f8717166}
+.pp-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pp-entry{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;background:#ffffff08}
+.pp-date{flex:0 0 88px;color:#a9b8cb;font-variant-numeric:tabular-nums;font-size:13px}.pp-label{flex:1;min-width:0;overflow-wrap:anywhere}.pp-label small{display:block;color:#9fb0c5;font-size:12px}
+.pp-app .pp-remove{width:32px;min-height:32px;height:32px;padding:0;font-size:17px;background:transparent}
+.pp-cal{margin:8px 0;padding:8px 12px;border-radius:12px;background:#7fb0f012;font-size:13px}.pp-cal summary{cursor:pointer;color:#cfe0f5}.pp-cal ul{margin:6px 0 0;padding-left:18px;color:#b9c7d9;max-height:220px;overflow:auto}
+.pp-empty{color:#9fb0c5;font-size:13px}
+@media(max-width:640px){.pp-add label,.pp-settings label{width:calc(50% - 6px)}.pp-add .pp-wide,.pp-settings .pp-wide{width:100%}.pp-date{flex-basis:72px}}
