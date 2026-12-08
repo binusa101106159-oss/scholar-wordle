@@ -59,3 +59,21 @@ html[data-tone] .sg-nav-shell,html[data-tone] .sg-app{--sg-edge:rgba(var(--tone-
 /* 一鍵主題 */
 .cz-grid-theme{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .cz-theme-chip{display:grid;place-items:center;height:56px;aspect-ratio:auto;font:700 20px/1 system-ui,sans-serif}
+
+/* 外觀／閱讀／畫線／分頁／我的主題／自動切換 */
+.cz-seg{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding:4px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.04)}
+.cz-seg-btn{min-height:36px;padding:4px 16px;border:1px solid transparent;border-radius:999px;background:transparent;color:#cbd5e1;font:600 14px system-ui;cursor:pointer}
+.cz-seg-btn[aria-checked=true]{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff}
+.cz-seg-btn:focus-visible,.cz-select select:focus-visible,.cz-text:focus-visible,.cz-hl-name:focus-visible,.cz-tab-show input:focus-visible{outline:2px solid #a9c8ff;outline-offset:2px}
+.cz-select{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1}
+.cz-select select,.cz-text,.cz-hl-name{min-height:36px;box-sizing:border-box;padding:4px 10px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(0,0,0,.25);color:#f1f5f9;font:500 14px system-ui}
+.cz-text{flex:1 1 180px;min-width:0}.cz-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.cz-btn-small{min-height:32px;padding:2px 12px;font-size:13px}.cz-btn:disabled{opacity:.35;cursor:default}
+.cz-gradient{align-items:flex-start}.cz-gcolor{display:grid;gap:6px;justify-items:start}.cz-gcolor input[type=color]{width:56px;height:36px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:none;cursor:pointer}
+.cz-hl-row{gap:10px}.cz-hl-row input[type=color]{width:40px;height:36px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:none;cursor:pointer}.cz-hl-name{width:7em}
+.cz-hl-sample{padding:2px 8px;border-radius:4px;color:#f1f5f9;font-size:15px}
+.cz-tabs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cz-tab-row{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)}
+.cz-tab-name{flex:1;min-width:0;font:600 14px system-ui}.cz-tab-show{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#cbd5e1}.cz-tab-show input{width:18px;height:18px}
+.cz-my-theme{display:grid;gap:6px}.cz-my-tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.cz-read-preview{margin:10px 0 0;padding:10px 14px;border:1px dashed rgba(255,255,255,.2);border-radius:12px;color:#edf3fb}

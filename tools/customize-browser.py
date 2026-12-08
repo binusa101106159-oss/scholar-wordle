@@ -36,7 +36,7 @@ def main():
      page.get_by_role('radio',name='綠',exact=True).first.click();assert root('accent')=='custom';assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=='#8fe3a3'
      sel=page.evaluate("getComputedStyle(document.querySelector('#scholar-game-tabs .lg-tab-lens')||document.getElementById('game-tab-customize')).borderColor");assert '143, 227, 163' in sel,sel
      page.get_by_role('radiogroup',name='主題色調').get_by_role('radio',name='紫').click();assert root('tone')=='purple'
-     saved=json.loads(page.evaluate("ScholarStorage.getItem('scholar-customize-v1')"));assert saved=={'wallpaper':'black','accent':'#8fe3a3','tone':'purple','color':'#336699','dim':35,'blur':0,'font':'default','size':100,'text':'','bold':False,'motion':False},saved
+     saved=json.loads(page.evaluate("ScholarStorage.getItem('scholar-customize-v1')"));assert {k:saved[k] for k in ['wallpaper','accent','tone','color','dim','blur','font','size','text','bold','motion']}=={'wallpaper':'black','accent':'#8fe3a3','tone':'purple','color':'#336699','dim':35,'blur':0,'font':'default','size':100,'text':'','bold':False,'motion':False},saved
      # Upload: stays on this device, sliders appear and adjust the overlay.
      page.locator('#cz-upload').set_input_files(str(img));page.wait_for_function("document.documentElement.dataset.wallpaper==='image'")
      assert 'url("data:image/jpeg' in page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--wallpaper')")
@@ -60,7 +60,7 @@ def main():
      page.get_by_role('radio',name='紅磚').click();assert page.get_by_role('radio',name='林野').get_attribute('aria-checked')=='false' and bgc()==['none','rgb(90, 23, 18)']
      css=lambda sel,prop:page.evaluate(f"getComputedStyle(document.querySelector('{sel}')).{prop}")
      # 文字：字型
-     page.get_by_role('radio',name='明體').click();assert root('font')=='serif';assert 'Noto Serif TC' in css('.cz-preview','fontFamily')
+     page.get_by_role('radio',name='明體',exact=True).click();assert root('font')=='serif';assert 'Noto Serif TC' in css('.cz-preview','fontFamily')
      assert 'Noto+Serif+TC' in page.evaluate("document.getElementById('cz-webfont').href")
      assert 'Noto Serif TC' not in css('.cz-font-chip','fontFamily')  # each preview chip keeps its own font
      # 文字大小 scales px text everywhere, also tabs loaded later; layout boxes and zoom untouched.

@@ -789,7 +789,9 @@
 
   /* ── highlights: chosen colour on any run of text, kept per guide (this device only) ── */
   const HL_STORE = 'scholar-laws-hl-v1';
-  const HL_COLORS = [['yellow', '黃'], ['green', '綠'], ['blue', '藍'], ['pink', '粉紅'], ['orange', '橘']];
+  const HL_BASE = [['yellow', '黃'], ['green', '綠'], ['blue', '藍'], ['pink', '粉紅'], ['orange', '橘']];
+  // 自訂 can rename the colours (e.g. 重點、考題); the colour ids stay the same.
+  const hlColors = () => HL_BASE.map(([c, n]) => { const name = window.ScholarCustomize?.hlName?.(c); return [c, name ? name : n + '色']; });
   let panelTab = 'style';
   function loadMarks() { try { return JSON.parse(window.ScholarStorage.getItem(HL_STORE)) || {}; } catch (_) { return {}; } }
   function saveMarks(all) { try { window.ScholarStorage.setItem(HL_STORE, JSON.stringify(all)); return true; } catch (_) { return false; } }
@@ -922,7 +924,7 @@
   function showHlBar(rect, group) {
     const bar = hlBar();
     const current = group ? (marksOf(state.current.id).find(m => (m.g || m.id) === group) || {}).c : hlColor();
-    bar.innerHTML = HL_COLORS.map(([c, name]) => '<button type="button" class="lx-swatch lx-hl-' + c + (c === current ? ' lx-on' : '') + '" data-color="' + c + '" aria-label="' + (group ? '改成' : '畫線：') + name + '色"></button>').join('') +
+    bar.innerHTML = hlColors().map(([c, name]) => '<button type="button" class="lx-swatch lx-hl-' + c + (c === current ? ' lx-on' : '') + '" data-color="' + c + '" title="' + name + '" aria-label="' + (group ? '改成' : '畫線：') + name + '"></button>').join('') +
       (group ? '<button type="button" class="lx-hl-del" data-del aria-label="移除這段畫線">' + icon.trash + '</button>' : '');
     if (group) bar.dataset.group = group; else delete bar.dataset.group;
     bar.dataset.at = String(by('lx-scroll').scrollTop);
@@ -959,7 +961,7 @@
           INKS.map(([c, l]) => '<button type="button" class="lx-ink' + (c === st.ink ? ' lx-on' : '') + '" data-set="ink" data-val="' + c + '" style="--c:' + c + '" aria-label="' + l + '"></button>').join('') +
           '<label class="lx-ink lx-ink-pick" aria-label="自訂顏色"><input type="color" value="' + st.ink + '" data-color-pick></label></div></div>' +
         '<div class="lx-field"><div class="lx-field-head"><span>畫線預設顏色</span></div><div class="lx-chiprow">' +
-          HL_COLORS.map(([c, l]) => '<button type="button" class="lx-swatch lx-hl-' + c + (c === hlColor() ? ' lx-on' : '') + '" data-hl-default="' + c + '" aria-label="' + l + '"></button>').join('') + '</div></div>' +
+          hlColors().map(([c, l]) => '<button type="button" class="lx-swatch lx-hl-' + c + (c === hlColor() ? ' lx-on' : '') + '" data-hl-default="' + c + '" title="' + l + '" aria-label="' + l + '"></button>').join('') + '</div></div>' +
         '<p class="lx-preview">預覽：字級、行距與字型的樣子 Aa 123。</p>' +
         '<button type="button" class="sg-btn lx-reset" data-reset>恢復預設</button>';
     } else {
