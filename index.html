@@ -426,6 +426,8 @@
 <script type="text/scholar-app" data-lazy="fitness" data-cloud-src="fitness/fitness.js"></script>
 <link rel="stylesheet" href="passport/passport.css">
 <script type="text/scholar-app" data-lazy="passport" data-cloud-src="passport/passport.js"></script>
+<link rel="stylesheet" href="highlights/highlights.css">
+<script type="text/scholar-app" data-lazy="highlights" data-cloud-src="highlights/highlights.js"></script>
 <script type="text/scholar-app" data-lazy="ladou" data-cloud-src="ladou/ladou.js"></script>
 <link rel="stylesheet" href="ama/form-reader.css">
   <script type="text/scholar-app" data-lazy="ama" data-cloud-src="ama/form-reader.js"></script>
@@ -492,7 +494,7 @@ body[data-game="cases"] #game-main, body[data-game="cases"] #wordle-toolbar,
 body[data-game="health"] #game-main, body[data-game="health"] #wordle-toolbar,
 body[data-game="ama"] #game-main, body[data-game="ama"] #wordle-toolbar,
 body[data-game="review"] #game-main, body[data-game="review"] #wordle-toolbar, body[data-game="notes"] #game-main, body[data-game="notes"] #wordle-toolbar,
-body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar, body[data-game="passport"] #game-main, body[data-game="passport"] #wordle-toolbar, body[data-game="ladou"] #game-main, body[data-game="ladou"] #wordle-toolbar { display: none !important; }
+body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar, body[data-game="passport"] #game-main, body[data-game="passport"] #wordle-toolbar, body[data-game="highlights"] #game-main, body[data-game="highlights"] #wordle-toolbar, body[data-game="ladou"] #game-main, body[data-game="ladou"] #wordle-toolbar { display: none !important; }
 .sg-nav-shell, .sg-app { --sg-edge: rgba(255,255,255,.16); --sg-muted: rgba(255,255,255,.5); --sg-blue: #a9c8ff; color: #f1f5f9; }
 .sg-nav-shell { position: relative; z-index: 22; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); backdrop-filter: blur(24px) saturate(180%); }
 .sg-nav-inner { max-width: 1200px; min-height: 62px; margin: auto; padding: 10px 24px; display: flex; align-items: center; justify-content: center; position: relative; }
@@ -667,7 +669,7 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
         <button id="game-tab-checkup" class="sg-tab" type="button" role="tab" data-game-tab="checkup" aria-controls="checkup-panel" aria-selected="false" tabindex="-1">健檢報告</button>
         <button id="game-tab-health" class="sg-tab" type="button" role="tab" data-game-tab="health" aria-controls="health-panel" aria-selected="false" tabindex="-1"><svg class="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2M9 3h6v4H9zM8 13h8M12 9v8"/></svg>特做</button>
         <button id="game-tab-iarc" class="sg-tab" type="button" role="tab" data-game-tab="iarc" aria-controls="iarc-panel" aria-selected="false" tabindex="-1"><svg class="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6M10 7v6"/></svg>IARC</button>
-        <button id="game-tab-study" class="sg-tab" type="button" role="tab" data-game-tab="study" aria-controls="review-panel notes-panel ilo-panel ladou-panel fitness-panel passport-panel" aria-selected="false" tabindex="-1"><svg class="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM16 4v3h3M8 11h8M8 15h8"/></svg>職專</button>
+        <button id="game-tab-study" class="sg-tab" type="button" role="tab" data-game-tab="study" aria-controls="review-panel notes-panel ilo-panel ladou-panel fitness-panel passport-panel highlights-panel" aria-selected="false" tabindex="-1"><svg class="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM16 4v3h3M8 11h8M8 15h8"/></svg>職專</button>
         <button id="game-tab-cases" class="sg-tab" type="button" role="tab" data-game-tab="cases" aria-controls="cases-panel" aria-selected="false" tabindex="-1"><svg class="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h14V4h-4M9 3h6v4H9zM8 11h8M8 15h4"/><path d="m13 17 2 2 4-4"/></svg>個案追蹤</button>
         <button id="game-tab-maternal" class="sg-tab" type="button" role="tab" data-game-tab="maternal" aria-controls="maternal-panel" aria-selected="false" tabindex="-1">母保罐頭</button>
         <button id="game-tab-customize" class="sg-tab" type="button" role="tab" data-game-tab="customize" aria-controls="customize-panel" aria-selected="false" tabindex="-1"><svg class="sg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>自訂</button>
@@ -794,6 +796,7 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
     <button id="study-section-ladou" type="button" role="tab" data-study-section="ladou" aria-controls="ladou-panel" aria-selected="false" tabindex="-1">LaDou</button>
     <button id="study-section-fitness" type="button" role="tab" data-study-section="fitness" aria-controls="fitness-panel" aria-selected="false" tabindex="-1">Fitness for Work</button>
     <button id="study-section-passport" type="button" role="tab" data-study-section="passport" aria-controls="passport-panel" aria-selected="false" tabindex="-1">學習護照</button>
+    <button id="study-section-highlights" type="button" role="tab" data-study-section="highlights" aria-controls="highlights-panel" aria-selected="false" tabindex="-1">畫線總覽</button>
   </div>
   <main id="certificates-panel" class="sg-app" role="tabpanel" aria-labelledby="game-tab-certificates" hidden></main>
   <main id="forms-panel" class="sg-app" role="tabpanel" aria-labelledby="game-tab-forms" hidden></main>
@@ -810,6 +813,7 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
   <main id="ladou-panel" class="sg-app ladou-app" role="tabpanel" aria-labelledby="study-section-ladou" hidden></main>
   <main id="fitness-panel" class="sg-app fitness-app" role="tabpanel" aria-labelledby="study-section-fitness" hidden></main>
   <main id="passport-panel" class="sg-app pp-app" role="tabpanel" aria-labelledby="study-section-passport" hidden></main>
+  <main id="highlights-panel" class="sg-app hl-app" role="tabpanel" aria-labelledby="study-section-highlights" hidden></main>
   <main id="notes-panel" class="sg-app nt-app" role="tabpanel" aria-labelledby="study-section-notes" hidden></main>
   <main id="review-panel" class="sg-app rv-app" role="tabpanel" aria-labelledby="study-section-review" hidden>
     <p class="rv-message" role="status">正在載入複習信全文…</p>
@@ -3182,10 +3186,10 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
   let studySection = 'review';
   function switchGame(game, updateURL = true) {
     if (game === 'study') game = studySection;
-    if (!['certificates', 'forms', 'calculator', 'wordle', 'crossword', 'sudoku', 'laws', 'guides', 'ama', 'health', 'checkup', 'iarc', 'cases', 'maternal', 'calendar', 'review', 'notes', 'ilo', 'ladou', 'fitness', 'passport', 'customize', 'g2048', 'mines', 'iarcquiz', 'lawmatch', 'connect', 'lawcloze', 'mistakes', 'daily'].includes(game)) game = 'wordle';
+    if (!['certificates', 'forms', 'calculator', 'wordle', 'crossword', 'sudoku', 'laws', 'guides', 'ama', 'health', 'checkup', 'iarc', 'cases', 'maternal', 'calendar', 'review', 'notes', 'ilo', 'ladou', 'fitness', 'passport', 'highlights', 'customize', 'g2048', 'mines', 'iarcquiz', 'lawmatch', 'connect', 'lawcloze', 'mistakes', 'daily'].includes(game)) game = 'wordle';
     activeGame = game; document.body.dataset.game = game;
     if(updateURL)window.ScholarStorage.setItem('scholar-navigation-v1',JSON.stringify({hash:'#'+game}));
-    const isStudy = game === 'review' || game === 'notes' || game === 'ilo' || game === 'ladou' || game === 'fitness' || game === 'passport';
+    const isStudy = game === 'review' || game === 'notes' || game === 'ilo' || game === 'ladou' || game === 'fitness' || game === 'passport' || game === 'highlights';
     if (isStudy) studySection = game;
     by('study-nav').hidden = true;
     document.querySelectorAll('[data-study-section]').forEach(tab => {
@@ -3231,6 +3235,8 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
     by('fitness-panel').hidden = game !== 'fitness';
     by('passport-panel').hidden = game !== 'passport';
     if(game === 'passport' && window.ScholarPassport)window.ScholarPassport.show();
+    by('highlights-panel').hidden = game !== 'highlights';
+    if(game === 'highlights' && window.ScholarHighlights)window.ScholarHighlights.show();
     if(game === 'fitness' && window.ScholarFitness)window.ScholarFitness.show();
     by('ladou-panel').hidden = game !== 'ladou';
     if(game === 'ladou' && window.ScholarLadou)window.ScholarLadou.show();
@@ -3265,6 +3271,7 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
     else if (game === 'ilo') document.title = 'ILO塵肺影像學習 · Scholar';
     else if (game === 'fitness') document.title = 'Fitness for Work · Scholar';
     else if (game === 'passport') document.title = '學習護照 · Scholar';
+    else if (game === 'highlights') document.title = '畫線總覽 · Scholar';
     else if (game === 'ladou') document.title = 'LaDou · Scholar';
     else if (game === 'notes') document.title = '職專共筆 · Scholar';
     else if (game === 'review') document.title = '每日複習信 · Scholar';
@@ -3304,7 +3311,7 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
   }
   function keyboard(event) {
     if (activeGame === 'customize') return;
-    if (['g2048', 'mines', 'iarcquiz', 'lawmatch', 'connect', 'lawcloze', 'mistakes', 'daily'].includes(activeGame) || activeGame === 'certificates' || activeGame === 'maternal' || activeGame === 'checkup' || activeGame === 'forms' || activeGame === 'calendar' || activeGame === 'iarc' || activeGame === 'cases' || activeGame === 'health' || activeGame === 'calculator' || activeGame === 'wordle' || activeGame === 'laws' || activeGame === 'guides' || activeGame === 'ama' || activeGame === 'review' || activeGame === 'notes' || activeGame === 'ilo' || activeGame === 'ladou' || activeGame === 'fitness' || activeGame === 'passport' || by('scholar-new-dialog').open || event.altKey) return;
+    if (['g2048', 'mines', 'iarcquiz', 'lawmatch', 'connect', 'lawcloze', 'mistakes', 'daily'].includes(activeGame) || activeGame === 'certificates' || activeGame === 'maternal' || activeGame === 'checkup' || activeGame === 'forms' || activeGame === 'calendar' || activeGame === 'iarc' || activeGame === 'cases' || activeGame === 'health' || activeGame === 'calculator' || activeGame === 'wordle' || activeGame === 'laws' || activeGame === 'guides' || activeGame === 'ama' || activeGame === 'review' || activeGame === 'notes' || activeGame === 'ilo' || activeGame === 'ladou' || activeGame === 'fitness' || activeGame === 'passport' || activeGame === 'highlights' || by('scholar-new-dialog').open || event.altKey) return;
     const target = event.target;
     if (target && target.closest && target.closest('input,select,textarea,[contenteditable="true"]')) return;
     if (event.key === 'Escape') { event.preventDefault(); const tab=by('game-tab-' + activeGame);(tab.hidden?by('game-group-button'):tab).focus(); return; }
@@ -3377,9 +3384,9 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
       data.seconds++; by(activeGame + '-clock').textContent = time(data.seconds);
       if (data.seconds % 5 === 0) save();
     }, 1000);
-    if(!location.hash){const nav=JSON.parse(window.ScholarStorage.getItem('scholar-navigation-v1')||'{}');if(/^#(certificates|forms|calculator|wordle|crossword|sudoku|laws|guides|ama|health|checkup|iarc|cases|maternal|calendar|review|notes|ilo|ladou|fitness|passport|customize|g2048|mines|iarcquiz|lawmatch|connect|lawcloze|mistakes|daily)$/.test(nav.hash||''))history.replaceState(null,'',nav.hash);}
+    if(!location.hash){const nav=JSON.parse(window.ScholarStorage.getItem('scholar-navigation-v1')||'{}');if(/^#(certificates|forms|calculator|wordle|crossword|sudoku|laws|guides|ama|health|checkup|iarc|cases|maternal|calendar|review|notes|ilo|ladou|fitness|passport|highlights|customize|g2048|mines|iarcquiz|lawmatch|connect|lawcloze|mistakes|daily)$/.test(nav.hash||''))history.replaceState(null,'',nav.hash);}
     window.addEventListener('hashchange',()=>window.ScholarStorage.setItem('scholar-navigation-v1',JSON.stringify({hash:location.hash})));
-    switchGame(location.hash === '#certificates' ? 'certificates' : location.hash === '#maternal' ? 'maternal' : location.hash === '#checkup' ? 'checkup' : location.hash === '#forms' ? 'forms' : location.hash === '#calendar' ? 'calendar' : location.hash === '#iarc' ? 'iarc' : location.hash === '#cases' ? 'cases' : location.hash === '#health' ? 'health' : location.hash === '#calculator' ? 'calculator' : location.hash === '#study' ? 'study' : location.hash === '#sudoku' ? 'sudoku' : location.hash === '#crossword' ? 'crossword' : location.hash === '#laws' ? 'laws' : location.hash === '#guides' ? 'guides' : location.hash === '#ama' ? 'ama' : location.hash === '#review' ? 'review' : location.hash === '#notes' ? 'notes' : location.hash === '#ilo' ? 'ilo' : location.hash === '#ladou' ? 'ladou' : location.hash === '#fitness' ? 'fitness' : location.hash === '#passport' ? 'passport' : /^#(customize|g2048|mines|iarcquiz|lawmatch|connect|lawcloze|mistakes|daily)$/.test(location.hash) ? location.hash.slice(1) : 'wordle', false);
+    switchGame(location.hash === '#certificates' ? 'certificates' : location.hash === '#maternal' ? 'maternal' : location.hash === '#checkup' ? 'checkup' : location.hash === '#forms' ? 'forms' : location.hash === '#calendar' ? 'calendar' : location.hash === '#iarc' ? 'iarc' : location.hash === '#cases' ? 'cases' : location.hash === '#health' ? 'health' : location.hash === '#calculator' ? 'calculator' : location.hash === '#study' ? 'study' : location.hash === '#sudoku' ? 'sudoku' : location.hash === '#crossword' ? 'crossword' : location.hash === '#laws' ? 'laws' : location.hash === '#guides' ? 'guides' : location.hash === '#ama' ? 'ama' : location.hash === '#review' ? 'review' : location.hash === '#notes' ? 'notes' : location.hash === '#ilo' ? 'ilo' : location.hash === '#ladou' ? 'ladou' : location.hash === '#fitness' ? 'fitness' : location.hash === '#passport' ? 'passport' : location.hash === '#highlights' ? 'highlights' : /^#(customize|g2048|mines|iarcquiz|lawmatch|connect|lawcloze|mistakes|daily)$/.test(location.hash) ? location.hash.slice(1) : 'wordle', false);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();

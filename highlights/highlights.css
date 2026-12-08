@@ -1,0 +1,20 @@
+/* 職專 › 畫線總覽 */
+.hl-app{display:block;padding:16px 16px 48px;color:#edf3fb;font:400 14px/1.65 'Roboto','Noto Sans TC',system-ui,sans-serif;text-align:left}
+.hl-wrap{max-width:960px;margin:0 auto}
+.hl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 10px}.hl-head p{margin:0;color:#bca77f;font-size:11px;letter-spacing:.12em}.hl-head h1{margin:2px 0 0;font-size:28px;font-weight:500}
+.hl-actions{display:flex;gap:8px}
+.hl-app button{font:inherit;cursor:pointer}
+.hl-actions button,.hl-filter button{border:1px solid #cfddf745;border-radius:10px;background:#253349;color:#e6eefb;padding:7px 14px;min-height:36px;font-size:13px}.hl-actions button:disabled{opacity:.45;cursor:default}
+.hl-app :is(button,input):focus-visible{outline:2px solid #a9ccfa;outline-offset:2px}
+.hl-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+#hl-query{box-sizing:border-box;width:100%;height:40px;border:1px solid #ccdfff35;border-radius:10px;background:#182435;color:#f0f5fc;font:inherit;font-size:15px;padding:6px 12px}
+.hl-filter{display:flex;gap:6px;flex-wrap:wrap}.hl-filter button{border-radius:999px;background:transparent;padding:5px 12px;min-height:32px}.hl-filter button[aria-pressed="true"]{background:#a9c8ff26;border-color:#a9c8ff88;color:#fff}.hl-filter span{color:#9fb0c5;font-size:12px}
+.hl-status{color:#9fb0c5;font-size:13px;margin:4px 0 12px}
+.hl-group{margin:0 0 18px}.hl-group h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;margin:0 0 8px;color:#dbe6f4}
+.hl-kind{flex:0 0 auto;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#ffffff14;color:#cfe0f5}
+.hl-kind-laws{background:#3b82f633;color:#bfdbfe}.hl-kind-guides{background:#10b98133;color:#a7f3d0}.hl-kind-health{background:#14b8a633;color:#99f6e4}.hl-kind-ama{background:#f59e0b33;color:#fde68a}.hl-kind-ladou{background:#a855f733;color:#e9d5ff}.hl-kind-fitness{background:#ec489933;color:#fbcfe8}
+.hl-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hl-item button{display:flex;gap:12px;width:100%;padding:10px 12px;border:1px solid #d8eaff1f;border-radius:12px;background:#101925;color:inherit;text-align:left}.hl-item button:hover{background:#15202f}
+.hl-bar{flex:0 0 4px;border-radius:4px;background:#facc15b3}
+.hl-c-green{background:#4ade80b3}.hl-c-blue{background:#60a5fab3}.hl-c-pink{background:#f472b6b3}.hl-c-orange{background:#fb923cb3}
+.hl-body{min-width:0;overflow-wrap:anywhere}.hl-body small{display:block;color:#9fb0c5;font-size:12px}.hl-body em{color:#9fb0c5;font-style:normal}
