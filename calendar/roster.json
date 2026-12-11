@@ -527,6 +527,18 @@
       "provisional": false
     },
     {
+      "id": "fixed-20261216-onsite-report",
+      "title": "臨場服務報告",
+      "date": "2026-12-16",
+      "endDate": "2026-12-16",
+      "startTime": "",
+      "endTime": "",
+      "period": "",
+      "notes": "",
+      "source": "fixed",
+      "sourceMonth": ""
+    },
+    {
       "id": "roster-e8d7cac2187b0b83175a",
       "title": "門診支援",
       "date": "2026-12-17",
@@ -570,6 +582,30 @@
       "sheet": "202612",
       "sourceCell": "I74",
       "provisional": false
+    },
+    {
+      "id": "fixed-20270124-annual-meeting-signup",
+      "title": "年會報名結束",
+      "date": "2027-01-24",
+      "endDate": "2027-01-24",
+      "startTime": "",
+      "endTime": "",
+      "period": "",
+      "notes": "",
+      "source": "fixed",
+      "sourceMonth": ""
+    },
+    {
+      "id": "fixed-20270129-zhongzheng-case-mgmt",
+      "title": "中正區健康服務中心－個管組",
+      "date": "2027-01-29",
+      "endDate": "2027-01-29",
+      "startTime": "",
+      "endTime": "",
+      "period": "",
+      "notes": "",
+      "source": "fixed",
+      "sourceMonth": ""
     }
   ],
   "months": {

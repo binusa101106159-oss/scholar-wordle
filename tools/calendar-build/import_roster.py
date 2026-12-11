@@ -73,7 +73,8 @@ def update(tabs, output):
     original = json.dumps(previous, sort_keys=True)
     for tab in tabs:
         events = convert(tab)
-        previous['events'] = [e for e in previous['events'] if e['sourceMonth'] != tab['month']] + events
+        # Fixed one-off events (source 'fixed') have no sourceMonth and survive every import.
+        previous['events'] = [e for e in previous['events'] if e.get('sourceMonth') != tab['month']] + events
         previous['months'][tab['month']] = dict(sheet=tab['sheet'], provisional=bool(tab.get('provisional')), count=len(events))
     previous.update(owner=OWNER, sourceUrl=SOURCE)
     previous['events'].sort(key=lambda e: (e['date'], e['period'], e['title']))
