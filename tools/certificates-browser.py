@@ -17,7 +17,7 @@ def main():
    for name in args.engines:
     browser=getattr(p,name).launch()
     for width in [1440,390]:
-     page=browser.new_page(viewport={'width':width,'height':1000},service_workers='block',reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('https://www.gstatic.com/firebasejs/**',lambda r:r.abort());page.goto(base+'#certificates',wait_until='domcontentloaded');page.locator('#dc-output').wait_for();assert page.title()=='診斷書 · Scholar';assert page.locator('#game-tab-certificates').get_attribute('aria-selected')=='true';assert page.locator('#dc-categories [role=tab]').count()==5
+     page=browser.new_page(viewport={'width':width,'height':1000},service_workers='block',reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('https://www.gstatic.com/firebasejs/**',lambda r:r.abort());page.goto(base+'#certificates',wait_until='domcontentloaded');page.locator('#dc-output').wait_for();assert page.title()=='診斷書 · 罐頭 · Scholar';assert page.locator('#game-tab-certificates').get_attribute('aria-selected')=='true';assert page.locator('#dc-categories [role=tab]').count()==5
      page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.certificateCopy=text}})")
      for category in data['categories']:
       page.locator('#dc-categories').get_by_role('tab',name=category,exact=True).click();templates=[t for t in data['templates'] if t['category']==category];assert page.locator('#dc-template-list button').count()==len(templates)

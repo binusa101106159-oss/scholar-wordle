@@ -20,7 +20,7 @@ def main():
    for engine in args.engines.split(','):
     browser=getattr(p,engine).launch();context,page,errors=start(browser)
     original=page.evaluate(ORDER);assert len(original)>=11 and original[-1]=='game-group-button'
-    assert 'game-tab-checkup'in original and 'game-tab-maternal'in original,'new feature tabs must remain available'
+    assert 'game-tab-checkup'in original and 'game-tab-certificates'in original,'new feature tabs must remain available'
     page.locator('#ca-group-input').fill('software draft');body=page.locator('body').get_attribute('data-game')
     target=page.locator('#game-tab-calendar').bounding_box();drag(page,'game-tab-forms',target['x']+target['width']+15)
     changed=page.evaluate(ORDER);assert changed!=original and changed[0]=='game-tab-calculator',(engine,changed)
