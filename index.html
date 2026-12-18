@@ -3198,7 +3198,7 @@ body[data-game="fitness"] #game-main, body[data-game="fitness"] #wordle-toolbar,
     by('study-nav').hidden = true;
     const isSnippet = game === 'certificates' || game === 'maternal';
     if (isSnippet) snippetSection = game;
-    by('snippets-nav').hidden = !isSnippet;
+    by('snippets-nav').hidden = true;
     document.querySelectorAll('[data-snippet-section]').forEach(tab => {
       const active = tab.dataset.snippetSection === game;
       tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;

@@ -33,7 +33,7 @@ def main():
      # Repeated percentage variables share one input and fill every occurrence.
      page.locator('#dc-categories').get_by_role('tab',name='勞動能力減損',exact=True).click();page.locator('[data-template=impairment-visual]').click();page.locator('[data-variable="校正後損傷比"]').fill('23');page.locator('#dc-generate').evaluate('n=>n.scrollIntoView({block:"center"})');page.locator('#dc-generate').click();assert page.locator('#dc-output').input_value().count('百分之23')==2
      # Typing stays in this page; tab switching preserves the draft, direct reload is blank.
-     page.locator('#dc-output').fill('保留手動內容 abc');page.locator('#game-tab-forms').click();page.locator('#fm-bsrs').wait_for();page.locator('#game-tab-certificates').click();assert page.locator('#dc-output').input_value()=='保留手動內容 abc';assert page.locator('#forms-panel').is_hidden();assert page.locator('#wordle-toolbar').is_hidden()
+     page.locator('#dc-output').fill('保留手動內容 abc');page.locator('#game-tab-forms').click();page.locator('#fm-bsrs').wait_for();page.locator('#game-tab-certificates').click();page.locator('[data-snippet-menu=certificates]').click();assert page.locator('#dc-output').input_value()=='保留手動內容 abc';assert page.locator('#forms-panel').is_hidden();assert page.locator('#wordle-toolbar').is_hidden()
      assert page.locator('#certificates-panel').evaluate('n=>n.scrollWidth<=n.clientWidth+1');assert page.locator('.dc-columns').evaluate('n=>n.scrollWidth<=n.clientWidth+1')
      if name=='chromium':
       out=ROOT/'.local/certificates';out.mkdir(parents=True,exist_ok=True);page.locator('#dc-categories').get_by_role('tab',name='復工',exact=True).click();page.screenshot(path=str(out/f'page-{width}.png'),full_page=True)

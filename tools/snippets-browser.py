@@ -31,13 +31,24 @@ def main():
                     page.goto(base+'#snippets')
                     page.locator('#dc-output').wait_for()
                     top = page.locator('#game-tab-certificates')
-                    assert top.inner_text().strip() == '罐頭'
+                    assert top.inner_text().strip() == '罐頭 ▾'
                     assert top.get_attribute('aria-selected') == 'true'
                     assert page.locator('#scholar-game-tabs [data-game-tab=maternal]').count() == 0
-                    assert page.locator('#snippets-nav').is_visible()
+                    assert page.locator('#snippets-nav').is_hidden()
+                    menu = page.locator('#snippets-group-menu')
+                    def choose(section):
+                        top.click()
+                        assert menu.is_visible()
+                        assert page.locator('#snippets-nav').is_hidden()
+                        page.locator('[data-snippet-menu='+section+']').click()
+                        assert menu.is_hidden()
+                    top.click()
+                    assert menu.get_by_role('menuitemradio').all_text_contents() == ['診斷書', '母保']
+                    page.keyboard.press('Escape')
+                    assert menu.is_hidden() and top.evaluate('e=>e===document.activeElement')
                     assert page.locator('#snippet-section-certificates').get_attribute('aria-selected') == 'true'
                     page.locator('#dc-output').fill('診斷書手動草稿')
-                    page.locator('#snippet-section-maternal').click()
+                    choose('maternal')
                     page.wait_for_function('(count)=>document.querySelectorAll(".ct-sn-card").length===count', arg=total)
                     assert page.locator('#certificates-panel').is_hidden()
                     assert top.get_attribute('aria-selected') == 'true'
@@ -50,24 +61,46 @@ def main():
                     page.wait_for_function('window.snippetCopy.length>0')
                     card.get_by_role('button', name='加入', exact=True).click()
                     assert page.locator('#ct-sn-items textarea').count() == 1
-                    # Re-entering the top-level group keeps the selected subpage.
+                    # Opening the group only opens a menu; selection navigates.
                     page.locator('#game-tab-forms').click()
                     page.locator('#fm-bsrs').wait_for()
                     assert page.locator('#snippets-nav').is_hidden()
                     top.click()
+                    assert page.locator('#forms-panel').is_visible()
+                    assert menu.is_visible()
+                    page.locator('[data-snippet-menu=maternal]').click()
                     assert page.locator('#maternal-panel').is_visible()
                     # Maternal composition still clears on leaving, as before.
                     assert page.locator('#ct-sn-items textarea').count() == 0
-                    page.locator('#snippet-section-certificates').click()
+                    choose('certificates')
                     assert page.locator('#dc-output').input_value() == '診斷書手動草稿'
                     page.locator('#dc-copy').click()
                     page.wait_for_function('window.snippetCopy==="診斷書手動草稿"')
-                    page.locator('#snippet-section-certificates').focus()
-                    page.keyboard.press('ArrowRight')
+                    top.focus()
+                    page.keyboard.press('ArrowDown')
+                    page.keyboard.press('End')
+                    page.keyboard.press('Enter')
                     assert page.locator('#snippet-section-maternal').get_attribute('aria-selected') == 'true'
+                    page.keyboard.press('ArrowUp')
                     page.keyboard.press('Home')
+                    page.keyboard.press('Enter')
                     assert page.locator('#certificates-panel').is_visible()
-                    assert page.locator('#snippets-nav').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+                    assert page.locator('#snippets-nav').is_hidden()
+                    # Reordering the trigger also moves its dropdown and closes
+                    # any open menu before the drag starts.
+                    top.focus()
+                    page.keyboard.press('Alt+Shift+ArrowRight')
+                    top.click()
+                    assert menu.evaluate('e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1}')
+                    page.screenshot(path=str(out/f'{engine}-{width}-dropdown.png'))
+                    page.locator('#dc-output').click()
+                    assert menu.is_hidden()
+                    page.locator('#game-tab-study').click()
+                    assert page.locator('#study-group-menu').is_visible()
+                    assert page.locator('[data-study-menu=fitness]').count() == 1
+                    top.click()
+                    assert page.locator('#study-group-menu').is_hidden() and menu.is_visible()
+                    page.keyboard.press('Escape')
                     page.screenshot(path=str(out/f'{engine}-{width}.png'))
                     # Old URLs and saved ordering continue to resolve to one entry.
                     for route, target in [('maternal', 'maternal'), ('certificates', 'certificates')]:
@@ -79,7 +112,7 @@ def main():
                     page.locator('#dc-output').wait_for()
                     assert page.locator('#scholar-game-tabs>.sg-tab:visible').first.get_attribute('id') == 'game-tab-certificates'
                     assert not errors, errors
-                    print(engine, width, 'group / both routes / search / copy / drafts / keyboard / old order PASS', flush=True)
+                    print(engine, width, 'dropdown / no second row / routes / copy / drafts / keyboard / reorder / study PASS', flush=True)
                     page.close()
                 browser.close()
     finally:
