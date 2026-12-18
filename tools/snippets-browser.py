@@ -43,7 +43,7 @@ def main():
                         page.locator('[data-snippet-menu='+section+']').click()
                         assert menu.is_hidden()
                     top.click()
-                    assert menu.get_by_role('menuitemradio').all_text_contents() == ['診斷書', '母保']
+                    assert menu.get_by_role('menuitemradio').all_text_contents() == ['診斷書', '母保', '法鑑']
                     page.keyboard.press('Escape')
                     assert menu.is_hidden() and top.evaluate('e=>e===document.activeElement')
                     assert page.locator('#snippet-section-certificates').get_attribute('aria-selected') == 'true'
@@ -78,7 +78,7 @@ def main():
                     page.wait_for_function('window.snippetCopy==="診斷書手動草稿"')
                     top.focus()
                     page.keyboard.press('ArrowDown')
-                    page.keyboard.press('End')
+                    page.keyboard.press('ArrowDown')
                     page.keyboard.press('Enter')
                     assert page.locator('#snippet-section-maternal').get_attribute('aria-selected') == 'true'
                     page.keyboard.press('ArrowUp')
