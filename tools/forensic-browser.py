@@ -11,8 +11,8 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--url');ap.add_argument('--engines',default='chromium,firefox,webkit');args=ap.parse_args()
     data=json.loads((ROOT/'forensic/snippets.json').read_text('utf8'))
     rows=[r for section in data['sections'] for r in section['snippets']]
-    assert len(rows)==155 and len(data['sections'])==17
-    assert [len(s['snippets']) for s in data['sections']]==[5,7,8,7,8,6,4,3,4,7,16,1,49,12,4,6,8]
+    assert len(rows)==156 and len(data['sections'])==17
+    assert [len(s['snippets']) for s in data['sections']]==[5,7,8,7,8,6,4,3,4,7,16,1,49,12,5,6,8]
     assert [r['id'] for r in rows[:59]]==[f'{i:02}' for i in range(1,60)]
     assert [r['id'] for r in rows[59:75]]==[f's{i:02}' for i in range(1,17)]
     # This is the original pasted text before the JSON was produced.
@@ -27,6 +27,7 @@ def main():
         source_lines=notion['text'].split('<content>\n',1)[1].split('</content>',1)[0].splitlines()
         used=set(audit['usedLines']);covered=[]
         for row in rows[75:]:
+            if row.get('origin')=='user-addition':continue
             ref=row['sourceRefs'][0];start,end=ref['lines']
             included=[n for n in range(start,end+1)if n in used];covered.extend(included)
             original='\n'.join(re.sub(r'^- ','',html.unescape(re.sub(r'<[^>]+>','',source_lines[n-1])).strip())for n in included)
@@ -97,7 +98,7 @@ def main():
                     page.goto(base+'#forensic');page.locator('#forensic-panel').wait_for(state='visible')
                     assert page.locator('#snippet-section-forensic').get_attribute('aria-selected')=='true'
                     assert not errors,errors
-                    print(engine,width,'155 exact texts / 80 source-checked additions / copy / 17 categories / search / fallback PASS',flush=True)
+                    print(engine,width,'156 exact texts / copy / 17 categories / search / fallback PASS',flush=True)
                     page.close()
                 browser.close()
     finally:server.shutdown()

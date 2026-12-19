@@ -24,6 +24,7 @@ def main():
     source=json.loads(Path(args.source).read_text('utf8'));body=source['text'].split('<content>\n',1)[1].split('</content>',1)[0]
     lines=body.splitlines();url=source['url'];sections={key:{'id':key,'title':title,'snippets':[]}for key,title in GROUPS}
     target=ROOT/'forensic/snippets.json';catalog=json.loads(target.read_text('utf8'))
+    additions=[(section['id'],row)for section in catalog['sections']if section['id'].startswith('cr-')for row in section['snippets']if row.get('origin')=='user-addition']
     catalog['sections']=[s for s in catalog['sections']if not s['id'].startswith('cr-')]
     for section in catalog['sections']:
         if section['id']=='section-11':
@@ -104,6 +105,7 @@ def main():
     for key,titles in TITLES.items():
         assert len(sections[key]['snippets'])==len(titles),(key,'source changed; review card labels')
         for row,title in zip(sections[key]['snippets'],titles):row['title']=title
+    for key,row in additions:sections[key]['snippets'].append(row)
     catalog['sections'] += [sections[key]for key,_ in GROUPS]
     catalog['sources']=[{'url':url,'title':source['title'],'pageLastEdited':source['page_last_edited_at'],'omittedImages':2}]
     target.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
