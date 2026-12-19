@@ -363,84 +363,1699 @@
         {
           "id": "s01",
           "title": "未檢附完整急診病歷",
-          "text": "（未檢附完整急診病歷）"
+          "text": "（未檢附完整急診病歷）",
+          "kind": "short"
         },
         {
           "id": "s02",
           "title": "未檢附該院病歷資料",
-          "text": "（未檢附該院病歷資料）"
+          "text": "（未檢附該院病歷資料）",
+          "kind": "short"
         },
         {
           "id": "s03",
           "title": "未檢附住院病歷",
-          "text": "（未檢附住院病歷）"
+          "text": "（未檢附住院病歷）",
+          "kind": "short"
         },
         {
           "id": "s04",
           "title": "未檢附手術紀錄",
-          "text": "（未檢附手術紀錄）"
+          "text": "（未檢附手術紀錄）",
+          "kind": "short"
         },
         {
           "id": "s05",
           "title": "未檢附復健紀錄",
-          "text": "（未檢附復健紀錄）"
+          "text": "（未檢附復健紀錄）",
+          "kind": "short"
         },
         {
           "id": "s06",
           "title": "尚未檢附影像光碟",
-          "text": "（尚未檢附影像光碟）"
+          "text": "（尚未檢附影像光碟）",
+          "kind": "short"
         },
         {
           "id": "s07",
           "title": "有影像光碟、無文字報告",
-          "text": "（有影像光碟、無文字報告）"
+          "text": "（有影像光碟、無文字報告）",
+          "kind": "short"
         },
         {
           "id": "s08",
           "title": "有文字報告、無影像光碟",
-          "text": "（有文字報告、無影像光碟）"
+          "text": "（有文字報告、無影像光碟）",
+          "kind": "short"
         },
         {
           "id": "s09",
           "title": "無文字報告",
-          "text": "（無文字報告）"
+          "text": "（無文字報告）",
+          "kind": "short"
         },
         {
           "id": "s10",
           "title": "病歷字跡不清，無法辨識",
-          "text": "（病歷字跡不清，無法辨識）"
+          "text": "（病歷字跡不清，無法辨識）",
+          "kind": "short"
         },
         {
           "id": "s11",
           "title": "文字被裁切無法辨識",
-          "text": "（文字被裁切無法辨識）"
+          "text": "（文字被裁切無法辨識）",
+          "kind": "short"
         },
         {
           "id": "s12",
           "title": "依診斷書醫囑記載",
-          "text": "（依診斷書醫囑記載）"
+          "text": "（依診斷書醫囑記載）",
+          "kind": "short"
         },
         {
           "id": "s13",
           "title": "依個案自述",
-          "text": "（依個案自述）"
+          "text": "（依個案自述）",
+          "kind": "short"
         },
         {
           "id": "s14",
           "title": "依門診病歷記載",
-          "text": "（依門診病歷記載）"
+          "text": "（依門診病歷記載）",
+          "kind": "short"
         },
         {
           "id": "s15",
           "title": "左右側記載不一致",
-          "text": "（左右側記載不一致）"
+          "text": "（左右側記載不一致）",
+          "kind": "short"
         },
         {
           "id": "s16",
           "title": "日期記載不一致",
-          "text": "（日期記載不一致）"
+          "text": "（日期記載不一致）",
+          "kind": "short"
+        }
+      ],
+      "kind": "short"
+    },
+    {
+      "id": "cr-court",
+      "title": "法院問題",
+      "snippets": [
+        {
+          "id": "cr-001",
+          "kind": "paragraph",
+          "title": "法院問題—勞動能力減損與看護範圍",
+          "text": "將回覆之問題為：（一）○○○是否於○年○月○日發生事故後，因該事故而有減損勞動能力之情形？如有，其失去或減損勞動能力之部位、期間及百分比分別為何？（補充說明：本部僅能就當事人目前遺存之勞動能力減損比例進行鑑定，當時之受傷情形是否需聘請看護、需看護多久、需半日或全日何種看護等鑑定事項，係需參照當時接受治療之情形，建議由當事人過往就診之專科評估鑑定）",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "8. 法院問題"
+              ],
+              "lines": [
+                5,
+                5
+              ]
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "cr-assessment",
+      "title": "鑑定時評估項目",
+      "snippets": [
+        {
+          "id": "cr-002",
+          "kind": "paragraph",
+          "title": "Ch.3 Pain",
+          "text": "腦震盪、腦震盪後症候群相關之症狀\n建議參考Table 3-1等評估是否仍有損傷。\n建議參考Table 13-4至Table 13-20等評估是否仍有遺存症狀或功能損失，若有需要可再安排神經心理衡鑑等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.3 Pain"
+              ],
+              "lines": [
+                11,
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-003",
+          "kind": "paragraph",
+          "title": "Ch.4 CV",
+          "text": "左鎖股下動脈撕裂併左臂腔室症候群術後\n建議參考 Table 4-13，若有分數較重項目仍建議輔以血管超音波等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.4 CV"
+              ],
+              "lines": [
+                19,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-004",
+          "kind": "paragraph",
+          "title": "Ch.5 Pulmonary",
+          "text": "左側肋骨骨折併氣血胸：\n建議參考Table 5-4等評估是否仍有損傷，若有需要可再安排肺功能等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.5 Pulmonary"
+              ],
+              "lines": [
+                26,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-005",
+          "kind": "paragraph",
+          "title": "Ch.6 Digestive system",
+          "text": "肝臟撕裂傷經動脈栓塞術：\n建議參考 Table 6-8等評估是否仍有遺存症狀或功能損失，若有分數較重項目仍建議輔以客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.6 Digestive system"
+              ],
+              "lines": [
+                33,
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-006",
+          "kind": "paragraph",
+          "title": "Ch.7 Urinary and Reproductive system",
+          "text": "腎臟撕裂傷合併血腹：\n建議參考 Table 7-2，若有分數較重項目仍建議輔以客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.7 Urinary and Reproductive system"
+              ],
+              "lines": [
+                38,
+                39
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-007",
+          "kind": "paragraph",
+          "title": "Ch.7 Urinary and Reproductive system",
+          "text": "單側卵巢部分切除：\n建議參考 Table 7-12，若有分數較重項目仍建議輔以客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.7 Urinary and Reproductive system"
+              ],
+              "lines": [
+                40,
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-008",
+          "kind": "paragraph",
+          "title": "Ch.8 Skin",
+          "text": "臉部、頸部及兩側上肢二至三度燙傷、兩上肢左大腿灼傷後多處肥厚性疤痕：\n建議參考Table 8-2、Table 8-3等評估是否仍有損傷。\n臉部相關傷害，建議參考Table 11-5評估顏面是否遺存顯著傷疤、組織缺損、感覺異常等功能損失。\n若上肢遺存顯著關節活動度限制，建議參考Table 15-30至Table 15-34評估，輔以Table 15-7、Table 15-36做為加分與否項目；若下肢遺存顯著關節活動度限制，建議參考Table 16-18至Table 16-24評估，輔以Table 16-6、Table 16-17做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.8 Skin"
+              ],
+              "lines": [
+                45,
+                48
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-009",
+          "kind": "paragraph",
+          "title": "Ch.9 Hema",
+          "text": "脾臟撕裂傷經脾臟全切除手術\n建議參考 Chapter 9.4g、Table 9-5, 9-9等，抽血檢驗評估造血器官受損情形。但若有分數較重項目仍建議輔以客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.9 Hema"
+              ],
+              "lines": [
+                52,
+                53
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-010",
+          "kind": "paragraph",
+          "title": "Ch.10 Endocrine",
+          "text": "中樞型尿崩症\n建議參考Table 10-5，佐以病史及臨床檢驗結果評估。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.10 Endocrine"
+              ],
+              "lines": [
+                57,
+                58
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-011",
+          "kind": "paragraph",
+          "title": "Ch.11 ENT,etc",
+          "text": "味覺及嗅覺障礙：\n建議待本院ENT鑑定後，再參考p.270 「11.4c Olfaction and Taste」段落評估味覺及嗅覺功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.11 ENT,etc"
+              ],
+              "lines": [
+                62,
+                63
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-012",
+          "kind": "paragraph",
+          "title": "Ch.11 ENT,etc",
+          "text": "頭部外傷併臉部撕裂傷：\n建議參考Table 11-5評估顏面是否遺存顯著傷疤、畸形、組織缺損、感覺異常等功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.11 ENT,etc"
+              ],
+              "lines": [
+                64,
+                65
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-013",
+          "kind": "paragraph",
+          "title": "Ch.11 ENT,etc",
+          "text": "右側聽力損失：\n建議參考Table 11-1至Table 11-3等評估是否仍有遺存症狀或功能損失，請再安排純音聽力等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.11 ENT,etc"
+              ],
+              "lines": [
+                66,
+                67
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-014",
+          "kind": "paragraph",
+          "title": "Ch.11 ENT,etc",
+          "text": "右側聽力損失：\n本案建議參酌耳鼻喉科之檢查評估後再進行後續鑑定。建議參考Table 11-1至Table 11-3等評估是否仍有遺存症狀或功能損失，請再安排純音聽力與ABR等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.11 ENT,etc"
+              ],
+              "lines": [
+                68,
+                69
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-015",
+          "kind": "paragraph",
+          "title": "Ch.11 ENT,etc",
+          "text": "平衡與前庭功能疾患\n建議參考Table 11-4評估是否仍有遺存症狀或功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.11 ENT,etc"
+              ],
+              "lines": [
+                70,
+                71
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-016",
+          "kind": "paragraph",
+          "title": "Ch.11 ENT,etc",
+          "text": "臉部撕裂傷併上排牙齒斷裂\n建議參考Table 11-5評估顏面是否遺存顯著傷疤、畸形、組織缺損、感覺異常等功能損失。\n建議參考Table 11-7評估牙齒咬合及功能受損情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.11 ENT,etc"
+              ],
+              "lines": [
+                72,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-017",
+          "kind": "paragraph",
+          "title": "Ch.12 Eye",
+          "text": "本案建議參酌眼科之檢查評估後再進行後續鑑定。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.12 Eye"
+              ],
+              "lines": [
+                78,
+                78
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-018",
+          "kind": "paragraph",
+          "title": "Ch.12 Eye",
+          "text": "左側眼眶骨折合併眼神經受損：\n建議取得詳細眼科視力檢查結果，並參考Table 12-2至Table 12-4等評估殘存視力；參酌詳細眼科視野檢查結果，再輔以Table 12-5至Table 12-10計算之。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.12 Eye"
+              ],
+              "lines": [
+                79,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-019",
+          "kind": "paragraph",
+          "title": "Ch.12 Eye",
+          "text": "參照眼科視力檢查結果，並參考Table 12-2至Table 12-4等評估殘存視力；若另有視野問題，則再輔以Table 12-5至Table 12-10，綜合計算之。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.12 Eye"
+              ],
+              "lines": [
+                81,
+                81
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-020",
+          "kind": "paragraph",
+          "title": "Ch.12 Eye",
+          "text": "中樞性視知覺障礙\n本案建議參酌眼科之檢查評估後再進行後續鑑定。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.12 Eye"
+              ],
+              "lines": [
+                82,
+                83
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-021",
+          "kind": "paragraph",
+          "title": "Ch.12 Eye",
+          "text": "左側眼眶骨折合併眼神經受損：\n建議取得詳細眼科視力檢查結果，並參考Table 12-2至Table 12-4等評估殘存視力；若另有視野問題，則再輔以Table 12-5至Table 12-10計算之。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.12 Eye"
+              ],
+              "lines": [
+                84,
+                85
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-022",
+          "kind": "paragraph",
+          "title": "Ch.13 CNS / Brain",
+          "text": "創傷性右顳顱內出血併左枕硬腦膜上出血：\n建議參考Table 13-4至Table 13-20等評估是否仍有遺存症狀或功能損失，若有需要可再安排神經心理衡鑑等客觀性檢查。\n本案建議參酌精神科之評估之GAF、PIRS和BPRS後進行後續鑑定。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.13 CNS",
+                "Brain"
+              ],
+              "lines": [
+                91,
+                93
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-023",
+          "kind": "paragraph",
+          "title": "Ch.13 CNS / Spinal cord（spinal cord injury or myelopathy）",
+          "text": "脊椎硬膜撕裂併馬尾損傷（馬尾症候群）：\n建議參考Table 13-11至Table 13-17等評估是否仍有遺存症狀或功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.13 CNS",
+                "Spinal cord（spinal cord injury or myelopathy）"
+              ],
+              "lines": [
+                97,
+                98
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-024",
+          "kind": "paragraph",
+          "title": "Ch.13 CNS / Spinal cord（spinal cord injury or myelopathy）",
+          "text": "重症肌無力\n本案建議參酌神經内科之檢查評估後再進行後續鑑定。\n建議參考p.341 之「13.9b Neuromuscular Junction Disorders」段落、日常生活活動功能量表（ADLs）以及Table 13-11至Table 13-12評估是否仍有遺存症狀或功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.13 CNS",
+                "Spinal cord（spinal cord injury or myelopathy）"
+              ],
+              "lines": [
+                99,
+                104
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-025",
+          "kind": "paragraph",
+          "title": "Ch.13 CNS / Spinal cord（spinal cord injury or myelopathy）",
+          "text": "頸椎第三四節脊髓損傷、whiplash syndrome，合併四肢麻刺痛、神經性膀胱、勃起功能障礙\n建議參考Table 13-11至Table 13-17等評估是否仍有遺存症狀或功能損失。\n或可參考Table 17-2等評估是否仍有損傷，輔以Table 17-6、Table 17-7、Table 17-9做為加分與否項目，若有需要可再安排影像學、神經電生理學等客觀性檢查。（注意AMA中對於SCI同時評估CH13及CH17之描述及審慎Adjust以避免重複計分）",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.13 CNS",
+                "Spinal cord（spinal cord injury or myelopathy）"
+              ],
+              "lines": [
+                105,
+                107
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-026",
+          "kind": "paragraph",
+          "title": "Ch.14 Mental",
+          "text": "本案建議參酌精神科之評估診斷進行後續鑑定。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.14 Mental"
+              ],
+              "lines": [
+                115,
+                115
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-027",
+          "kind": "paragraph",
+          "title": "Ch.14 Mental",
+          "text": "創傷後壓力症候群：\n建議參考Table 14-8至14-17等評估是否仍有遺存症狀或功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.14 Mental"
+              ],
+              "lines": [
+                119,
+                121
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-028",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Digit",
+          "text": "左手第二指骨折：\n建議參考Table 15-2等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 15-30至Table 15-34評估，輔以Table 15-7、Table 15-36做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Digit"
+              ],
+              "lines": [
+                129,
+                130
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-029",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Wrist",
+          "text": "左側遠端橈骨骨折及脫臼：\n建議參考Table 15-3等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 15-30至Table 15-34評估，輔以Table 15-7、Table 15-36做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Wrist"
+              ],
+              "lines": [
+                134,
+                135
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-030",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Elbow",
+          "text": "左臂肌腱拉傷：\n建議參考Table 15-4等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 15-30至Table 15-34評估，輔以Table 15-7、Table 15-36做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Elbow"
+              ],
+              "lines": [
+                139,
+                140
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-031",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Shoulder",
+          "text": "右肩脫位、右側近端肱骨骨折：：\n建議參考Table 15-5等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 15-30至Table 15-34評估，輔以Table 15-7、Table 15-36做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Shoulder"
+              ],
+              "lines": [
+                144,
+                145
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-032",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Amputation",
+          "text": "雙側肘下截肢術後（雙側前臂壓砸傷合併橈、尺骨開放性骨折）：\n建議參考Table 15-29等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 15-30至Table 15-34評估，輔以Table 15-7、Table 15-36做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Amputation"
+              ],
+              "lines": [
+                149,
+                150
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-033",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Peripheral nerve",
+          "text": "左側腕部尺神經損傷：\n建議參考Table 15-21等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排神經傳導等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Peripheral nerve"
+              ],
+              "lines": [
+                154,
+                155
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-034",
+          "kind": "paragraph",
+          "title": "Ch.15 Upper limb / Peripheral nerve",
+          "text": "左側臂神經叢損傷：\n建議參考Table 15-20、Table 15-21等評估是否仍有損傷，輔以Table 15-7至Table 15-9做為加分與否項目，若有需要可再安排神經傳導、肌電圖等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.15 Upper limb",
+                "Peripheral nerve"
+              ],
+              "lines": [
+                156,
+                157
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-035",
+          "kind": "paragraph",
+          "title": "Ch.16 Lower limb / Foot and ankle",
+          "text": "左側脛骨內踝及腓骨幹骨折：\n建議參考Table 16-2等評估是否仍有損傷，輔以Table 16-6至Table 16-8做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 16-18至Table 16-24評估，輔以Table 16-6、Table 16-17做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.16 Lower limb",
+                "Foot and ankle"
+              ],
+              "lines": [
+                163,
+                164
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-036",
+          "kind": "paragraph",
+          "title": "Ch.16 Lower limb / Knee",
+          "text": "右膝挫傷、右膝前十字韌帶部分撕裂、右膝內側半月軟骨撕裂：\n建議參考Table 16-3等評估是否仍有損傷，輔以Table 16-6至Table 16-8做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 16-18至Table 16-24評估，輔以Table 16-6、Table 16-17做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.16 Lower limb",
+                "Knee"
+              ],
+              "lines": [
+                168,
+                169
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-037",
+          "kind": "paragraph",
+          "title": "Ch.16 Lower limb / Hip",
+          "text": "右側髖臼後柱併後壁骨折：\n建議參考Table 16-4評估是否仍有損傷，輔以Table 16-6至Table 16-8做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 16-18至Table 16-24評估，輔以Table 16-6、Table 16-17做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.16 Lower limb",
+                "Hip"
+              ],
+              "lines": [
+                173,
+                174
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-038",
+          "kind": "paragraph",
+          "title": "Ch.16 Lower limb / Amputation",
+          "text": "右足創傷性截肢（右下肢膝蓋以下截肢）：\n建議參考Table 16-16等評估是否仍有損傷，輔以Table 16-6至Table 16-8做為加分與否項目，若有需要可再安排影像學等客觀性檢查；若遺存顯著關節活動度限制，可改以Table 16-18至Table 16-24評估，輔以Table 16-6、Table 16-17做為加分與否項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.16 Lower limb",
+                "Amputation"
+              ],
+              "lines": [
+                178,
+                179
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-039",
+          "kind": "paragraph",
+          "title": "Ch.16 Lower limb / Peripheral nerve",
+          "text": "右足底外側神經病變：\n建議參考Table 16-11、Table 16-12等評估是否仍有損傷，輔以Table 16-6至Table 16-8做為加分與否項目，若有需要可再安排神經傳導、肌電圖等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.16 Lower limb",
+                "Peripheral nerve"
+              ],
+              "lines": [
+                183,
+                184
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-040",
+          "kind": "paragraph",
+          "title": "Ch.17 Spine / Cervical",
+          "text": "第五至第六節頸椎椎間盤突出併神經根病變：\n建議參考Table 17-2等評估是否仍有損傷，輔以Table 17-6、Table 17-7、Table 17-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.17 Spine",
+                "Cervical"
+              ],
+              "lines": [
+                190,
+                191
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-041",
+          "kind": "paragraph",
+          "title": "Ch.17 Spine / Thoracic",
+          "text": "第十二胸椎骨折：\n建議參考Table 17-3等評估是否仍有損傷，輔以Table 17-6、Table 17-7、Table 17-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.17 Spine",
+                "Thoracic"
+              ],
+              "lines": [
+                195,
+                196
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-042",
+          "kind": "paragraph",
+          "title": "Ch.17 Spine / Lumbar",
+          "text": "第四腰椎椎弓解離併第四、五腰椎滑脫：\n建議參考Table 17-4等評估是否仍有損傷，輔以Table 17-6、Table 17-7、Table 17-9做為加分與否項目，若有需要可再安排影像學等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.17 Spine",
+                "Lumbar"
+              ],
+              "lines": [
+                200,
+                201
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-043",
+          "kind": "paragraph",
+          "title": "Ch.17 Spine / Pelvis",
+          "text": "下背挫傷疑第5薦椎骨折：\n建議參考Table 17-11等評估是否仍有損傷，輔以Table 17-12至Table 17-14做為加分與否項目，若有需要可再安排影像學等客觀性檢查。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.17 Spine",
+                "Pelvis"
+              ],
+              "lines": [
+                205,
+                206
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-044",
+          "kind": "paragraph",
+          "title": "Ch.17 Spine / 若involved spinal cord injury cauda equina syndrome, or myelopathy",
+          "text": "若確認有嚴重脊髓壓迫症狀，建議參考Table 13-11至Table 13-17等評估是否仍有遺存症狀或功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "Ch.17 Spine",
+                "若involved spinal cord injury cauda equina syndrome, or myelopathy"
+              ],
+              "lines": [
+                210,
+                210
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-045",
+          "kind": "paragraph",
+          "title": "其他",
+          "text": "槍傷併小腸及乙狀結腸腸繫膜穿孔：\n建議參考Table 6-4、Table 6-5等評估是否仍有遺存症狀或功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "其他"
+              ],
+              "lines": [
+                214,
+                215
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-046",
+          "kind": "paragraph",
+          "title": "其他",
+          "text": "左手第一指第三度接觸性燒燙傷：\n建議參考Table 8-2、Table 8-3等評估是否仍有損傷。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "其他"
+              ],
+              "lines": [
+                216,
+                217
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-047",
+          "kind": "paragraph",
+          "title": "其他",
+          "text": "味覺及嗅覺障礙：\n建議參考p.270 “11.4c Olfaction and Taste”段落評估味覺及嗅覺功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "其他"
+              ],
+              "lines": [
+                218,
+                219
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-048",
+          "kind": "paragraph",
+          "title": "其他",
+          "text": "頭部外傷併臉部撕裂傷：\n建議參考Table 11-5評估顏面是否遺存顯著傷疤、組織缺損、感覺異常等功能損失。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "其他"
+              ],
+              "lines": [
+                220,
+                221
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-049",
+          "kind": "paragraph",
+          "title": "其他",
+          "text": "左腕及左髖複雜性局部疼痛症候群：\n若遺存顯著疼痛或感覺異常等症狀，上述兩患部可考慮改以Table 15-26及Table 16-15等評估複雜性局部疼痛症候群造成功能損失情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "其他"
+              ],
+              "lines": [
+                222,
+                223
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-050",
+          "kind": "paragraph",
+          "title": "加州校正",
+          "text": "加州校正\n考慮加州校正。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "10. 鑑定時評估項目",
+                "加州校正"
+              ],
+              "lines": [
+                227,
+                228
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cr-decline",
+      "title": "不克受託",
+      "snippets": [
+        {
+          "id": "cr-051",
+          "kind": "paragraph",
+          "title": "原診斷醫院與職業傷病因果關係",
+          "text": "■不克受託。原因：當事人最初非於本院就診，疾患發生原因，建議由原檢查診斷之醫院進行鑑定。疾患與職業因素間之因果關係釐清，建議逕向勞動部職安署正式申請職業傷病鑑定，俾利完整評估職業因素、非職業因素、時序性等面向。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                236,
+                236
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-052",
+          "kind": "paragraph",
+          "title": "原醫院職業醫學科鑑定",
+          "text": "■不克受託。原因：○○○所患病症最初主要於○○醫院接受診療與評估，建議本案由原醫院職業醫學科進行鑑定，俾利完整評估○○○職業傷病與勞動能力減損情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                238,
+                238
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-053",
+          "kind": "paragraph",
+          "title": "本院無嗅覺檢查",
+          "text": "■不克受託。原因：本院並無嗅覺檢查，建議此案由原檢查診斷之醫院（○○醫院）進行鑑定，俾利完整評估病患目前勞動能力減損情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                240,
+                240
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-054",
+          "kind": "paragraph",
+          "title": "非本院病患且無嗅味覺檢查",
+          "text": "■不克受託。原因：本案當事人非本院病患，又本院並無嗅覺及味覺檢查，建議此案由原檢查診斷之醫院進行鑑定，俾利完整評估病患目前勞動能力減損情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                242,
+                242
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-055",
+          "kind": "paragraph",
+          "title": "因果關係、看護及治療事項",
+          "text": "■不克受託。原因：法院來函所述傷害與事故之因果關係、聘用看護之必要性、醫療行為是否終止、喪失工作能力期間等鑑定事項，建議由當事人過往就診之專科評估鑑定。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                244,
+                244
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-056",
+          "kind": "paragraph",
+          "title": "同部位不同時間傷害",
+          "text": "■不克受託。原因：本部僅能就當事人目前遺存之勞動能力減損比例進行鑑定，無法分開評估同部位過往不同時間點所受傷害。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                246,
+                246
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-057",
+          "kind": "paragraph",
+          "title": "原就診醫院回覆",
+          "text": "■不克受託。原因：個案主要於○○醫院接受醫療診斷及治療，貴院諸項函詢問題建議由原就診醫院一併回覆為宜。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                248,
+                248
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-058",
+          "kind": "paragraph",
+          "title": "看護照顧事項",
+          "text": "■不克受託。原因：本部無法評估(二)看護照顧之鑑定事項，建請照會相關專科醫師，抑請法院函詢當事人之原診治醫師為宜。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                252,
+                252
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-059",
+          "kind": "paragraph",
+          "title": "MMI 尚待穩定之受託條件",
+          "text": "■不克受託。原因：本部執行之勞動能力減損鑑定，受檢個案建議需符合「最大醫療改善狀態」。「最大醫療改善狀態」係指：個案在經過各項積極性的合理醫療行為後，其傷病具備固定性及永久性狀態，在至少未來一年中無論接受治療與否，減損狀態不會再發生重大變化。此案依貴院所附的資料，個案最後一次接受手術的時間為民國○年○月○日，距今尚未滿一年，推估目前個案傷病可能未具備固定性及永久性狀態，為避免爭議本部暫不克受託，建議術後至少滿一年以上再送本部評估是否受託。若貴院仍亟需於目前進行勞動能力減損鑑定，貴院須可以接受目前個案傷病可能未具備固定性及永久性狀態所造成之後續減損狀態變化(可能變高或變低)，本部方可受託。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                254,
+                254
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-060",
+          "kind": "paragraph",
+          "title": "法院函詢與診斷不一致",
+          "text": "■不克受託。原因：因貴院函詢有關原告傷勢(右側髖骨)，與○○醫院診斷證明書相異，敬請貴院確認欲評估勞動能力減損之傷病診斷項目。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                256,
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-061",
+          "kind": "paragraph",
+          "title": "同一診斷不同原因無法分配比例",
+          "text": "■不克受託。原因：經查貴庭提供之資料，受鑑定者於本件車禍事故發生前，似已因重度憂鬱症於診所就診。惟本院辦理勞動能力減損鑑定時，就同一診斷僅能針對受鑑定者於受鑑定當日所遺存且已達穩定之勞動能力減損程度進行評估，無法鑑別或分配其先後不同原因各別所致之減損比例。倘貴庭可接受前述鑑定上限制，本院方得受託辦理鑑定。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                258,
+                258
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-062",
+          "kind": "paragraph",
+          "title": "第9、10項：不克受託",
+          "text": "9, 10：不克受託，原因如前述。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "不克受託"
+              ],
+              "lines": [
+                262,
+                262
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cr-records",
+      "title": "相關資料不足",
+      "snippets": [
+        {
+          "id": "cr-063",
+          "kind": "paragraph",
+          "title": "補齊其他醫院病歷",
+          "text": "■相關資料不足：僅檢附○○醫院之病歷資料，建請法院提供○○○車禍後於○○醫院、○○醫院、○○醫院、○○醫院、○○醫院等就醫之病歷紀錄，俾利完整評估○○○傷病情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "相關資料不足"
+              ],
+              "lines": [
+                266,
+                266
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-064",
+          "kind": "paragraph",
+          "title": "提供完整就醫病歷",
+          "text": "■相關資料不足：僅檢附○○醫院、○○醫院及○○醫院所開立之診斷證明書，建請法院提供○○○於上述醫療院所完整之就醫病歷紀錄，俾利後續評估○○○傷病情形。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "相關資料不足"
+              ],
+              "lines": [
+                268,
+                268
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-065",
+          "kind": "paragraph",
+          "title": "完整病歷資料清單",
+          "text": "完整資料：門診、急診、住院病歷、手術記錄、復健記錄、影像光碟與報告、檢驗/檢查報告、診斷證明書",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "相關資料不足"
+              ],
+              "lines": [
+                272,
+                272
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-066",
+          "kind": "paragraph",
+          "title": "第9、10項：待補病歷",
+          "text": "9, 10：待法院提供完整病歷紀錄方能評估。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "相關資料不足"
+              ],
+              "lines": [
+                274,
+                274
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cr-partial",
+      "title": "同意受託—部分回覆",
+      "snippets": [
+        {
+          "id": "cr-067",
+          "kind": "paragraph",
+          "title": "勞動能力減損比例",
+          "text": "■部份。將回覆之問題為： 勞動能力減損比例",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "部分回覆"
+              ],
+              "lines": [
+                280,
+                280
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-068",
+          "kind": "paragraph",
+          "title": "勞保失能等級及勞動能力減損",
+          "text": "■部份。將回覆之問題為： 勞保失能等級及勞動能力減損比例",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "部分回覆"
+              ],
+              "lines": [
+                282,
+                282
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-069",
+          "kind": "paragraph",
+          "title": "指定函詢項次",
+          "text": "■部份。將回覆之問題為： 來函所列第（五）、（六）項勞動能力減損比例相關問題",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "部分回覆"
+              ],
+              "lines": [
+                284,
+                284
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-070",
+          "kind": "paragraph",
+          "title": "傷殘程度及特定工作能力",
+          "text": "■部份。將回覆之問題為： 鑑定原告之殘廢程度、勞動能力減損之比例？以現在狀況，是否可從事建築工人之工作？",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "部分回覆"
+              ],
+              "lines": [
+                286,
+                286
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-071",
+          "kind": "paragraph",
+          "title": "義肢前後評估範圍",
+          "text": "■部份。將回覆之問題為： 僅能就個案殘存肢體評估勞動能力喪失比例，無法回覆穿戴義肢後之勞動能力比例。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "部分回覆"
+              ],
+              "lines": [
+                288,
+                288
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-072",
+          "kind": "paragraph",
+          "title": "鑑定範圍補充說明",
+          "text": "(補充說明：本部僅能就現況進行勞動能力減損評估，無法回覆勞動能力減損之因果關係問題。且過往之勞動能力減損以本部經驗或美國失能教科書皆無法評判，故本部無法回覆貴院所提之確切因果關係論證事宜或過去時間之勞動能力減損。若需本部評估，本部只宜評估目前勞動能力減損比例。)",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "部分回覆"
+              ],
+              "lines": [
+                290,
+                290
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cr-consults",
+      "title": "同意受託—照會他科",
+      "snippets": [
+        {
+          "id": "cr-073",
+          "kind": "paragraph",
+          "title": "眼科：視力與視野",
+          "text": "■是。請先照會眼科，確認其是否同意協助評估當事人目前雙眼視力及視野損失情形，視野量測若採用Goldman建議需有III4e之結果；若採用Humphrey建議需有30-2和60-4之結果。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                294,
+                294
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-074",
+          "kind": "paragraph",
+          "title": "眼科：Central scotoma",
+          "text": "Central scotoma： 視野量測建議採用Goldman，並建議需有III4e之結果。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                296,
+                296
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-075",
+          "kind": "paragraph",
+          "title": "眼科：複視、視力與視野",
+          "text": "■是。請先照會眼科，確認其是否同意協助評估 複視症狀及視力、視野受損情形",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                298,
+                298
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-076",
+          "kind": "paragraph",
+          "title": "精神科：創傷壓力症候群",
+          "text": "■是。請先照會精神科，確認其是否同意協助評估 創傷壓力症候群目前遺存症狀",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                300,
+                300
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-077",
+          "kind": "paragraph",
+          "title": "精神科：憂鬱症及創傷壓力症候群",
+          "text": "■是。請先照會精神科，確認其是否同意協助評估 憂鬱症、創傷壓力症候群遺存症狀",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                302,
+                302
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-078",
+          "kind": "paragraph",
+          "title": "精神科：MMI 與 GAF、PIRS、BPRS",
+          "text": "■是。請先照會精神科，確認其是否同意協助評估（一）個案之病情是否已達最大醫療改善（maximum medical improvement, MMI），及（二）若已達最大醫療改善，則個案「重度憂鬱症、創傷後壓力症候群」等診斷之目前遺存症狀，以及GAF、PIRS與BPRS量表之分數。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                305,
+                305
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-079",
+          "kind": "paragraph",
+          "title": "職能治療師：工作能力",
+          "text": "■是。 看診後若有需要擬安排職能治療師作工作能力鑑定",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                308,
+                308
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cr-080",
+          "kind": "paragraph",
+          "title": "耳鼻喉科：純音聽力",
+          "text": "■是。請先照會 耳鼻喉 科，確認其是否同意協助評估病人右側聽力障礙之現況,並安排純音聽力檢查（需涵蓋0.5K、1K、2K、3K Hz頻率）。",
+          "sourceRefs": [
+            {
+              "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+              "headings": [
+                "5. 本部是否受託鑑定",
+                "同意受託",
+                "照會他科"
+              ],
+              "lines": [
+                310,
+                310
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://app.notion.com/p/437269539b4d809b8c90cbf2e125aa4f?pvs=204",
+      "title": "CR review用法鑑罐頭模板",
+      "pageLastEdited": "2026-12-15T05:26:48.066Z",
+      "omittedImages": 2
     }
   ]
 }

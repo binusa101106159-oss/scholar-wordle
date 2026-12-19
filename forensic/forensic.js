@@ -45,14 +45,14 @@
       for(const section of data.sections){
         const group=matches.filter(row=>row.section===section.id);if(!group.length)continue;
         const block=el('section',undefined,'fs-section');block.append(el('h2',section.title));
-        const cards=el('div',undefined,section.id===data.sections.at(-1).id?'fs-cards fs-short-cards':'fs-cards');
+        const cards=el('div',undefined,section.kind==='short'?'fs-cards fs-short-cards':'fs-cards');
         for(const row of group){
           const card=el('article',undefined,'fs-card');card.dataset.fsId=row.id;
           const cardHead=el('div',undefined,'fs-card-head');
           const heading=el('h3',/^\d+$/.test(row.id)?row.id+'｜'+row.title:row.title);
           const text=el('p',row.text,'fs-text'),button=el('button','複製');button.type='button';button.setAttribute('aria-label','複製 '+row.title);button.onclick=()=>copy(row,text,button);
-          if(/^\d+$/.test(row.id)){cardHead.append(heading,button);card.append(cardHead,text);}
-          else{cardHead.append(text,button);card.append(cardHead);}
+          if(row.kind==='short'){cardHead.append(text,button);card.append(cardHead);}
+          else{cardHead.append(heading,button);card.append(cardHead,text);}
           cards.append(card);
         }
         block.append(cards);library.append(block);
